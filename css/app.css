@@ -419,6 +419,42 @@ body.news .lines .tree-line { stroke: #6d6656; }
 .nbadge.press .pq svg { width: 100%; height: 100%; display: block; }
 .nbadge .bstripe { height: calc(1.8mm * var(--k)); background: var(--br); margin: calc(-2.4mm * var(--k)) calc(-3mm * var(--k)) calc(1.2mm * var(--k)); flex-shrink: 0; }
 
+/* upright badges for the vertical holders; --k = 1 at 57 x 87 mm */
+.nbadge.vert { align-items: stretch; text-align: center; padding: calc(2.2mm * var(--k)) calc(2.6mm * var(--k)) calc(2mm * var(--k)); }
+.nbadge.vert .bstripe { margin: calc(-2.2mm * var(--k)) calc(-2.6mm * var(--k)) calc(1.2mm * var(--k)); }
+.nbadge.vert .mast { font-size: calc(11.5pt * var(--k)); white-space: normal; line-height: 1.02; overflow: visible; }
+.nbadge.vert .dateline { flex-direction: column; align-items: center; gap: 0.2mm; font-size: calc(4.8pt * var(--k)); white-space: normal; line-height: 1.25; }
+.nbadge.vert .dateline span { overflow: hidden; text-overflow: ellipsis; }
+.nbadge.vert .kicker { margin-top: calc(1.8mm * var(--k)); font-size: calc(7pt * var(--k)); }
+.nbadge.vert .head { font-size: calc(24pt * var(--k)); line-height: 1; margin-top: calc(0.6mm * var(--k)); }
+.nbadge.vert .head.s1 { font-size: calc(19pt * var(--k)); } .nbadge.vert .head.s2 { font-size: calc(15pt * var(--k)); } .nbadge.vert .head.s3 { font-size: calc(12pt * var(--k)); }
+.nbadge.vert .full { font-size: calc(6.8pt * var(--k)); margin-top: calc(0.8mm * var(--k)); }
+.nbadge.vert .rel { font-size: calc(8.5pt * var(--k)); margin-top: calc(1.4mm * var(--k)); padding-top: calc(1mm * var(--k)); }
+.nbadge.vert .qwrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding-top: calc(1.2mm * var(--k)); }
+.nbadge.vert .q { width: calc(30mm * var(--k)); height: calc(30mm * var(--k)); }
+.nbadge.vert .cap { font-size: calc(5.8pt * var(--k)); margin-top: calc(0.6mm * var(--k)); }
+.nbadge.vert .ribbon { font-size: calc(8pt * var(--k)); }
+/* upright press pass */
+.nbadge.vert.press { padding: 0; }
+.nbadge.vert.press .pbar { font-size: calc(26pt * var(--k)); letter-spacing: calc(2pt * var(--k)); padding: calc(2.6mm * var(--k)) 0 calc(2mm * var(--k)); }
+.nbadge.vert.press .pjournal { font-size: calc(5pt * var(--k)); letter-spacing: calc(0.8pt * var(--k)); padding: 0 1.5mm; }
+.nbadge.vert.press .pname { flex: none; display: flex; flex-direction: column; font-weight: 800; font-size: calc(21pt * var(--k)); line-height: 1.02; letter-spacing: -0.3pt;
+  padding: calc(3mm * var(--k)) calc(2.5mm * var(--k)) 0; }
+.nbadge.vert.press .pname.f1 { font-size: calc(18pt * var(--k)); } .nbadge.vert.press .pname.f2 { font-size: calc(15pt * var(--k)); } .nbadge.vert.press .pname.f3 { font-size: calc(12pt * var(--k)); }
+.nbadge.vert.press .pname span { overflow-wrap: anywhere; }
+.nbadge.vert.press .pline { font-weight: 600; font-size: calc(7pt * var(--k)); color: #3a4668; line-height: 1.2; padding: calc(1.4mm * var(--k)) calc(2.5mm * var(--k)) 0; }
+.nbadge.vert.press .pq { width: calc(34mm * var(--k)); height: calc(34mm * var(--k)); margin: auto auto 0; }
+.nbadge.vert.press .pfoot { background: #0f1e45; color: #fff; font-weight: 700; font-size: calc(6pt * var(--k)); letter-spacing: 0.3pt; padding: calc(1.4mm * var(--k)) 1mm;
+  margin-top: calc(2mm * var(--k)); flex-shrink: 0; }
+/* upright plain */
+.nbadge.vert.plain { background: #fff; font-family: 'Inter', Arial, sans-serif; color: #222; }
+.nbadge.vert.plain.br { border-top: calc(2.4mm * var(--k)) solid var(--br); }
+.nbadge.vert.plain .jn { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: calc(6.5pt * var(--k)); text-transform: uppercase; letter-spacing: .5pt; color: #666; margin-top: calc(1mm * var(--k)); }
+.nbadge.vert.plain .head { font-family: var(--serif); font-weight: 700; color: var(--plum-900); margin-top: calc(2.5mm * var(--k)); }
+.nbadge.vert.plain .full { color: #444; }
+.nbadge.vert.plain .rel { font-family: 'Inter', Arial, sans-serif; font-style: normal; font-weight: 600; font-size: calc(7.5pt * var(--k)); color: var(--plum-600); border-top: 0; }
+.nbadge.vert.plain .cap { font-style: normal; color: #777; }
+
 /* ---------- scanner ---------- */
 .scan-fab { position: absolute; left: 12px; bottom: 12px; z-index: 5; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 20px;
   border: 0; border-radius: 999px; background: var(--plum-800); color: #fff; font-weight: 700; font-size: 15px; box-shadow: 0 10px 24px -8px rgba(74,31,49,.6); }

@@ -986,14 +986,23 @@
     mast.value = store.get('ft.badgeMast') || 'all';
     mast.onchange = () => store.set('ft.badgeMast', mast.value);
     const num = (v, d) => { const n = parseFloat(v); return n >= 40 && n <= 150 ? n : d; };
-    const bw = el('input', { type: 'number', min: 40, max: 150, step: 1, value: store.get('ft.badgeW') || 90, 'aria-label': 'Badge width in mm' });
-    const bh = el('input', { type: 'number', min: 40, max: 150, step: 1, value: store.get('ft.badgeH') || 64, 'aria-label': 'Badge height in mm' });
+    // card shape: sideways (landscape holders) or upright (the 60 x 90 mm vertical holders: card 57 x 87 mm)
+    const orient = el('select', { 'aria-label': 'Card shape' },
+      el('option', { value: 'h', text: 'Sideways — landscape holder' }),
+      el('option', { value: 'v', text: 'Upright — vertical holder (60 × 90 mm sleeve, card 57 × 87 mm)' }));
+    orient.value = store.get('ft.badgeOrient') === 'v' ? 'v' : 'h';
+    const sizeKey = () => (orient.value === 'v' ? ['ft.badgeVW', 'ft.badgeVH', 57, 87] : ['ft.badgeW', 'ft.badgeH', 90, 64]);
+    const bw = el('input', { type: 'number', min: 40, max: 150, step: 1, 'aria-label': 'Badge width in mm' });
+    const bh = el('input', { type: 'number', min: 40, max: 150, step: 1, 'aria-label': 'Badge height in mm' });
+    const loadSize = () => { const k = sizeKey(); bw.value = store.get(k[0]) || k[2]; bh.value = store.get(k[1]) || k[3]; };
     const sizeRow = el('div', { class: 'row size-row' }, el('span', { text: 'Card size' }), bw, el('span', { text: '×' }), bh, el('span', { text: 'mm (width × height)' }));
-    const showSize = () => { sizeRow.hidden = style.value === 'plain'; };
+    const showSize = () => { sizeRow.hidden = style.value === 'plain' && orient.value !== 'v'; };
     style.onchange = () => { store.set('ft.badgeStyle', style.value); showSize(); };
-    bw.onchange = () => store.set('ft.badgeW', String(num(bw.value, 90)));
-    bh.onchange = () => store.set('ft.badgeH', String(num(bh.value, 64)));
-    showSize();
+    orient.onchange = () => { store.set('ft.badgeOrient', orient.value); loadSize(); showSize(); };
+    bw.onchange = () => { const k = sizeKey(); store.set(k[0], String(num(bw.value, k[2]))); };
+    bh.onchange = () => { const k = sizeKey(); store.set(k[1], String(num(bh.value, k[3]))); };
+    loadSize(); showSize();
+    const sz = () => { const k = sizeKey(); return [num(bw.value, k[2]), num(bh.value, k[3])]; };
     const people = badgePeople();
     const w = fam.warnings;
     box.append(
@@ -1006,11 +1015,12 @@
       el('div', { class: 'card-box' },
         el('h3', { text: 'Print' }),
         el('p', { class: 'muted', text: 'Badges link to each person’s ID (FAM-014). After printing, don’t re-number or sort the sheet — new people can be added at the bottom any time.' }),
-        el('label', { text: 'Badge style' }), style, sizeRow,
+        el('label', { text: 'Badge style' }), style,
+        el('label', { text: 'Card shape' }), orient, sizeRow,
         el('label', { text: 'Newspaper name on the badges' }), mast,
         el('p', { class: 'muted', text: 'Measure the clear slot inside one holder (below the zip strip) and set the card 2–3 mm smaller each way. Print one page and slide a card in before printing them all.' }),
         el('div', { class: 'row' },
-          el('button', { class: 'btn primary', onclick: () => printBadges(style.value, num(bw.value, 90), num(bh.value, 64), mast.value) }, '🏷️ Name badges (' + people.length + ')'),
+          el('button', { class: 'btn primary', onclick: () => printBadges(style.value, sz()[0], sz()[1], mast.value, orient.value) }, '🏷️ Name badges (' + people.length + ')'),
           el('button', { class: 'btn', onclick: () => printSign(style.value, mast.value, false) }, '🪧 Table sign (one big QR)'),
           el('button', { class: 'btn', onclick: () => printSign(style.value, mast.value, true) }, '🪧 A sign for each family name (' + familyNameGroups().length + ')')),
         el('p', { class: 'muted', text: 'The signs use the same style as the badges. “A sign for each family name” makes one page per surname on the badges — e.g. The Fass Family Journal — for family tables.' }),
@@ -1068,7 +1078,8 @@
     }
     return cap(words[words.length - 1]);
   }
-  function printBadges(style, wMm, hMm, mastMode) {
+  function printBadges(style, wMm, hMm, mastMode, orient) {
+    if (orient === 'v') return printUprightBadges(style, wMm, hMm, mastMode);
     const base = appUrl();
     const news = style !== 'plain';
     const np = cfg.newspaper || {};
@@ -1123,6 +1134,64 @@
               nm !== p.name ? el('div', { class: 'full', text: p.name }) : null,
               el('div', { class: 'rel', text: line })),
             el('div', { class: 'qcol' }, q, el('div', { class: 'cap', text: 'Scan me — see how we’re related' }))),
+          el('div', { class: 'ribbon', text: np.ribbon || ('Happy Birthday, ' + cfg.rootTitle + '!') })));
+      });
+      root.append(grid);
+    });
+  }
+  /** Upright badges for the vertical holders (default card 57 x 87 mm), in every style:
+   *  newspaper, press pass and plain. --k scales the type with the card (1 = 57 x 87 mm). */
+  function printUprightBadges(style, wMm, hMm, mastMode) {
+    const base = appUrl();
+    const np = cfg.newspaper || {};
+    const journal = p => (mastMode === 'own' ? 'The ' + surnameOf(p) + ' Family Journal' : (np.masthead || 'The Family Journal'));
+    doPrint('p-badges p-news', 'A4 portrait', root => {
+      const grid = el('div', { class: 'nbadges' });
+      grid.style.gridTemplateColumns = `repeat(${Math.max(1, Math.floor(194 / wMm))}, ${wMm}mm)`;
+      grid.style.setProperty('--k', String(Math.min(wMm / 57, hMm / 87)));
+      badgePeople().forEach(p => {
+        const q = el('div', { class: 'q' }); q.append(qrSvg(base + '?p=' + encodeURIComponent(p.id), 4));
+        const line = badgeLine(p);
+        const nm = display(p);
+        const bc = colourOf(p.id);
+        const box = (cls, ...kids) => el('div', { class: 'nbadge vert ' + cls, style: `width:${wMm}mm;height:${hMm}mm` + (bc ? `;--br:${bc}` : '') }, ...kids);
+        const size = nm.length > 16 ? 's3' : nm.length > 11 ? 's2' : nm.length > 7 ? 's1' : '';
+        if (style === 'press') {
+          const surname = surnameOf(p);
+          const first = nm.split(' ').includes(surname) ? nm.replace(new RegExp('\\s*' + surname.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'), '') || nm : nm;
+          const longest = Math.max(first.length, surname.length);
+          const fit = longest > 13 ? 'f3' : longest > 10 ? 'f2' : longest > 7 ? 'f1' : '';
+          grid.append(box('press',
+            el('div', { class: 'pbar' }, el('div', { text: 'PRESS' }), el('div', { class: 'pjournal', text: journal(p) })),
+            el('div', { class: 'prule' }),
+            el('div', { class: 'pname ' + fit }, el('span', { text: first }), surname && surname !== first ? el('span', { text: surname }) : null),
+            el('div', { class: 'pline', text: line }),
+            el('div', { class: 'pq' }, q),
+            el('div', { class: 'pfoot', text: 'Scan me — see how we’re related' })));
+          return;
+        }
+        if (style === 'plain') {
+          grid.append(box('plain' + (bc ? ' br' : ''),
+            el('div', { class: 'jn', text: journal(p) }),
+            el('div', { class: 'head ' + size, text: nm }),
+            nm !== p.name ? el('div', { class: 'full', text: p.name }) : null,
+            el('div', { class: 'rel', text: line }),
+            el('div', { class: 'qwrap' }, q),
+            el('div', { class: 'cap', text: 'Scan me to see how we’re related' })));
+          return;
+        }
+        grid.append(box('',
+          bc ? el('div', { class: 'bstripe' }) : null,
+          el('div', { class: 'mast', text: journal(p) }),
+          el('div', { class: 'dateline' },
+            el('span', { text: np.date || (np.volume || 'Vol. I') }),
+            el('span', { text: np.occasion || np.edition || 'Special Birthday Edition' })),
+          el('div', { class: 'kicker', text: p.id === fam.rootId ? 'Front page' : 'Meet' }),
+          el('div', { class: 'head ' + size, text: nm }),
+          nm !== p.name ? el('div', { class: 'full', text: p.name }) : null,
+          el('div', { class: 'rel', text: line }),
+          el('div', { class: 'qwrap' }, q),
+          el('div', { class: 'cap', text: 'Scan me — see how we’re related' }),
           el('div', { class: 'ribbon', text: np.ribbon || ('Happy Birthday, ' + cfg.rootTitle + '!') })));
       });
       root.append(grid);
