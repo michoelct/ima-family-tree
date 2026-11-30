@@ -990,7 +990,7 @@
     const orient = el('select', { 'aria-label': 'Card shape' },
       el('option', { value: 'h', text: 'Sideways — landscape holder' }),
       el('option', { value: 'v', text: 'Upright — vertical holder (60 × 90 mm sleeve, card 57 × 87 mm)' }));
-    orient.value = store.get('ft.badgeOrient') === 'v' ? 'v' : 'h';
+    orient.value = 'v'; // owner 2026-11-30: upright badges only
     const sizeKey = () => (orient.value === 'v' ? ['ft.badgeVW', 'ft.badgeVH', 57, 87] : ['ft.badgeW', 'ft.badgeH', 90, 64]);
     const bw = el('input', { type: 'number', min: 40, max: 150, step: 1, 'aria-label': 'Badge width in mm' });
     const bh = el('input', { type: 'number', min: 40, max: 150, step: 1, 'aria-label': 'Badge height in mm' });
@@ -1016,7 +1016,7 @@
         el('h3', { text: 'Print' }),
         el('p', { class: 'muted', text: 'Badges link to each person’s ID (FAM-014). After printing, don’t re-number or sort the sheet — new people can be added at the bottom any time.' }),
         el('label', { text: 'Badge style' }), style,
-        el('label', { text: 'Card shape' }), orient, sizeRow,
+        el('p', { class: 'muted', text: 'Upright cards for the vertical badge holders (60 × 90 mm sleeve).' }), sizeRow,
         el('label', { text: 'Newspaper name on the badges' }), mast,
         el('p', { class: 'muted', text: 'Measure the clear slot inside one holder (below the zip strip) and set the card 2–3 mm smaller each way. Print one page and slide a card in before printing them all.' }),
         el('div', { class: 'row' },
