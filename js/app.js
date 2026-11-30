@@ -204,12 +204,12 @@
     return best ? best[0] : '';
   }
   function currentMode() { return VIEWS[viewChoice] ? viewChoice : VIEW_DEFAULT[deviceKind()]; }
-  function bestChartSplit(vw, vh, hide) {
+  function bestChartSplit(vw, vh, hide, only) {
     const g0 = rootGen();
     const maxGen = Math.max(g0, ...[...fam.people.values()].map(p => p.gen || 0));
     let best = null;
     for (let s = g0 + 1; s <= maxGen + 1; s++) {
-      const L = FT.layoutTree(fam.people, fam.rootId, { split: s, collapsed: hide });
+      const L = FT.layoutTree(fam.people, fam.rootId, { split: s, collapsed: hide, only: only || null });
       const W = L.width + L.opts.padX + L.opts.padR, H = L.height + 2 * L.opts.padY;
       const k = Math.min((vw - 40) / W, (vh - 30) / H);
       if (!best || k > best.k * 1.02) best = { s, k };
@@ -972,7 +972,9 @@
     const paper = el('select', { 'aria-label': 'Poster paper size' }, ['A3', 'A2', 'A1', 'A4'].map(s => el('option', { value: s, text: s })));
     const pstyle = el('select', { 'aria-label': 'Poster style' },
       el('option', { value: 'sun', text: 'Sun — the whole family in one circle (best for a wall)' }),
-      el('option', { value: 'chart', text: 'Generations — one row per generation' }));
+      el('option', { value: 'chart', text: 'Generations — one row per generation' }),
+      el('option', { value: 'centre', text: 'Newspaper centrefold — the whole tree across two facing pages' }),
+      el('option', { value: 'side', text: 'Side by side — the family tree split over two facing pages' }));
     pstyle.value = store.get('ft.posterStyle') || 'sun';
     pstyle.onchange = () => store.set('ft.posterStyle', pstyle.value);
     const style = el('select', { 'aria-label': 'Badge style' },
@@ -1027,7 +1029,7 @@
         el('p', { class: 'muted', text: 'The signs use the same style as the badges. “A sign for each family name” makes one page per surname on the badges — e.g. The Fass Family Journal — for family tables.' }),
         el('label', { text: 'Tree poster' }), pstyle,
         el('label', { text: 'Paper' }), paper,
-        el('button', { class: 'btn', onclick: () => printPoster(paper.value, pstyle.value, style.value) }, '🌳 Print the whole tree as a poster')),
+        el('button', { class: 'btn', onclick: () => (pstyle.value === 'centre' || pstyle.value === 'side' ? printSpread(paper.value, pstyle.value) : printPoster(paper.value, pstyle.value, style.value)) }, '🌳 Print the whole tree as a poster')),
       el('div', { class: 'card-box' },
         el('h3', { text: 'Data check (' + w.length + ')' }),
         el('p', { class: 'muted', text: 'Last read from the sheet: ' + (data && data.fetchedAt ? new Date(data.fetchedAt).toLocaleString() : 'never') + '.' }),
@@ -1306,8 +1308,76 @@
       });
     });
   }
+  /** One tree drawing for print: kind 'sun' or 'chart', scaled to fit boxW x boxH (px). ids get their own prefix,
+   *  so two drawings on one page don't share curve ids. */
+  function treeForPrint(kind, boxW, boxH, prefix, only) {
+    const L = kind === 'sun' ? FT.layoutSun(fam.people, fam.rootId, { centerChild: sunTopId(), familyName })
+      : FT.layoutTree(fam.people, fam.rootId, { split: bestChartSplit(boxW + 40, boxH + 30, new Set(), only), centerChild: only ? null : centreFamilyId(), only: only || null });
+    const W = L.width + L.opts.padX + L.opts.padR, H = L.height + 2 * L.opts.padY;
+    const k = Math.min(boxW / W, boxH / H);
+    const keepPath = path, keepLay = lay, keepT = Object.assign({}, t);
+    path = null; lay = L; drawTree();
+    const clone = $('stage').cloneNode(true);
+    clone.removeAttribute('id');
+    clone.style.transform = `scale(${k})`;
+    clone.style.position = 'absolute';
+    clone.querySelectorAll('.me').forEach(c => c.classList.remove('me'));
+    clone.querySelectorAll('.tog').forEach(c => c.remove());
+    clone.querySelectorAll('[id]').forEach(n => { n.id = prefix + n.id; });
+    clone.querySelectorAll('textPath').forEach(tp => tp.setAttribute('href', '#' + prefix + tp.getAttribute('href').slice(1)));
+    lay = keepLay; path = keepPath; drawTree(); t = keepT; apply();
+    return el('div', { class: 'pposter-wrap', style: `width:${W * k}px;height:${H * k}px;margin:0 auto` }, clone);
+  }
+  /** Two facing pages printed on one sheet (A3 landscape = two A4 pages), in the Ima Family Journal design.
+   *  'centre' = the whole Generations tree across the fold, like a newspaper centrefold;
+   *  'side'   = the Sun on the left page and Generations on the right. */
+  function printSpread(size, kind, dir) {
+    dir = dir || 'landscape';
+    const mmL = { A4: [297, 210], A3: [420, 297], A2: [594, 420], A1: [841, 594] }[size] || [420, 297];
+    const mm = dir === 'portrait' ? [mmL[1], mmL[0]] : mmL;
+    const spread = kind === 'centre' || kind === 'side';
+    const pxPerMm = 96 / 25.4;
+    const w = mm[0] - 16, h = mm[1] - 16;          // inside the 8 mm page margin
+    const s = Math.max(w, h) / 404;                // type scale: 1 on A3
+    const np = cfg.newspaper || {};
+    const headMm = 30 * s, footMm = 13 * s, frameMm = 3 * s, padMm = 4 * s;
+    const bodyW = (w - 2 * frameMm - 2 * padMm) * pxPerMm, bodyH = (h - headMm - footMm - 2 * frameMm - padMm) * pxPerMm;
+    doPrint('p-poster p-spread', size + ' ' + dir, root => {
+      let body;
+      if (kind === 'side') {
+        // the family split over the two facing pages: Ima's children in their order, about half the people on each page
+        const root = fam.people.get(fam.rootId);
+        const kids = root.children.slice();
+        const size = id => [...branchOf.values()].filter(b => b === id).length || 1;
+        const total = kids.reduce((n, id) => n + size(id), 0);
+        let acc = 0, cut = kids.length - 1;
+        for (let i = 0; i < kids.length; i++) { acc += size(kids[i]); if (acc >= total / 2) { cut = Math.abs(acc - total / 2) <= Math.abs(acc - size(kids[i]) - total / 2) || i === 0 ? i + 1 : i; break; } }
+        const groups = [kids.slice(0, cut), kids.slice(cut)].filter(g => g.length);
+        const onlyFor = g => { const set = new Set([fam.rootId]); if (root.spouse) set.add(root.spouse);
+          g.forEach(c => set.add(c)); branchOf.forEach((b, id) => { if (g.includes(b)) set.add(id); }); return set; };
+        const half = bodyW / 2 - 10 * s * pxPerMm;
+        const names = g => g.map(id => display(fam.people.get(id))).join(', ').replace(/, ([^,]*)$/, ' & $1');
+        const panel = (g, i) => el('div', { class: 'sp-panel' },
+          el('div', { class: 'sp-ph' }, el('b', { text: names(g) }), el('span', { text: 'and their families' })),
+          treeForPrint('chart', half, bodyH - 14 * s * pxPerMm, 'pc' + i + '-', onlyFor(g)));
+        body = el('div', { class: 'sp-body side' }, groups.map(panel));
+      } else {
+        body = el('div', { class: 'sp-body' }, treeForPrint(kind === 'sun' ? 'sun' : 'chart', bodyW, bodyH, 'pf-'));
+      }
+      root.append(el('div', { class: 'pspread' + (kind === 'side' ? ' side' : ''), style: `width:${w}mm;height:${h}mm;--s:${s.toFixed(3)}` },
+        spread ? el('div', { class: 'sp-fold top' }) : null, spread ? el('div', { class: 'sp-fold bottom' }) : null,
+        el('div', { class: 'sp-head' },
+          el('div', { class: 'sp-left' }, el('span', { class: 'fed', text: np.edition || 'Special Birthday Edition' })),
+          el('div', { class: 'fj', text: np.masthead || cfg.title }),
+          el('div', { class: 'sp-right', text: kind === 'side' ? 'The family tree · two pages' : kind === 'centre' ? 'Centrefold · The whole family' : kind === 'sun' ? 'The whole family · the Sun' : 'The whole family · Generations' })),
+        el('div', { class: 'sp-date', text: [np.date, np.occasion].filter(Boolean).join(' · ') }),
+        body,
+        el('div', { class: 'sp-foot', text: np.ribbon || ('Happy Birthday, ' + cfg.rootTitle + '!') })));
+    });
+  }
   function printPoster(size, style, theme) {
-    const framed = theme === 'frame';
+    if (theme === 'frame') return printSpread(size, style === 'sun' ? 'sun' : 'chart', style === 'sun' ? 'portrait' : 'landscape');
+    const framed = false;
     const mm = { A4: [297, 210], A3: [420, 297], A2: [594, 420], A1: [841, 594] }[size] || [420, 297];
     const pxPerMm = 96 / 25.4;
     // the poster always shows everyone; pick the paper direction (and chart shape) that print the cards largest
