@@ -976,10 +976,11 @@
     pstyle.value = store.get('ft.posterStyle') || 'sun';
     pstyle.onchange = () => store.set('ft.posterStyle', pstyle.value);
     const style = el('select', { 'aria-label': 'Badge style' },
+      el('option', { value: 'frame', text: 'The Ima Family Journal — red frame (the chosen design)' }),
       el('option', { value: 'news', text: 'Newspaper style — to slide into badge holders' }),
       el('option', { value: 'press', text: 'Press pass — a reporter’s badge from the same newspaper' }),
       el('option', { value: 'plain', text: 'Plain — cut out or stick on' }));
-    style.value = store.get('ft.badgeStyle') || 'news';
+    style.value = store.get('ft.badgeStyle2') || 'frame';
     const mast = el('select', { 'aria-label': 'Name at the top of the badge' },
       el('option', { value: 'all', text: (cfg.newspaper && cfg.newspaper.masthead || 'The Family Journal') + ' — the same on every badge' }),
       el('option', { value: 'own', text: 'Each person’s own family name — e.g. “The Worch Family Journal”' }));
@@ -997,7 +998,7 @@
     const loadSize = () => { const k = sizeKey(); bw.value = store.get(k[0]) || k[2]; bh.value = store.get(k[1]) || k[3]; };
     const sizeRow = el('div', { class: 'row size-row' }, el('span', { text: 'Card size' }), bw, el('span', { text: '×' }), bh, el('span', { text: 'mm (width × height)' }));
     const showSize = () => { sizeRow.hidden = style.value === 'plain' && orient.value !== 'v'; };
-    style.onchange = () => { store.set('ft.badgeStyle', style.value); showSize(); };
+    style.onchange = () => { store.set('ft.badgeStyle2', style.value); showSize(); };
     orient.onchange = () => { store.set('ft.badgeOrient', orient.value); loadSize(); showSize(); };
     bw.onchange = () => { const k = sizeKey(); store.set(k[0], String(num(bw.value, k[2]))); };
     bh.onchange = () => { const k = sizeKey(); store.set(k[1], String(num(bh.value, k[3]))); };
@@ -1026,7 +1027,7 @@
         el('p', { class: 'muted', text: 'The signs use the same style as the badges. “A sign for each family name” makes one page per surname on the badges — e.g. The Fass Family Journal — for family tables.' }),
         el('label', { text: 'Tree poster' }), pstyle,
         el('label', { text: 'Paper' }), paper,
-        el('button', { class: 'btn', onclick: () => printPoster(paper.value, pstyle.value) }, '🌳 Print the whole tree as a poster')),
+        el('button', { class: 'btn', onclick: () => printPoster(paper.value, pstyle.value, style.value) }, '🌳 Print the whole tree as a poster')),
       el('div', { class: 'card-box' },
         el('h3', { text: 'Data check (' + w.length + ')' }),
         el('p', { class: 'muted', text: 'Last read from the sheet: ' + (data && data.fetchedAt ? new Date(data.fetchedAt).toLocaleString() : 'never') + '.' }),
@@ -1143,6 +1144,10 @@
    *  newspaper, press pass and plain. --k scales the type with the card (1 = 57 x 87 mm). */
   function printUprightBadges(style, wMm, hMm, mastMode) {
     const base = appUrl();
+    // the name split into first name(s) and family name, for the two-line name
+    const split2 = p => { const nm = display(p), s = surnameOf(p);
+      return nm.split(' ').includes(s) ? [nm.replace(new RegExp('\\s*' + s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'), '') || nm, s] : [nm, s !== nm ? s : '']; };
+    const first2 = p => split2(p)[0], sur2 = p => (split2(p)[1] !== split2(p)[0] ? split2(p)[1] : '');
     const np = cfg.newspaper || {};
     const journal = p => (mastMode === 'own' ? 'The ' + surnameOf(p) + ' Family Journal' : (np.masthead || 'The Family Journal'));
     doPrint('p-badges p-news', 'A4 portrait', root => {
@@ -1172,6 +1177,19 @@
             el('div', { class: 'pq' }, q),
             el('div', { class: 'pscan', text: 'Scan me — see how we’re related' }),
             el('div', { class: 'pfoot', text: np.ribbon || ('Happy Birthday, ' + cfg.rootTitle + '!') })));
+          return;
+        }
+        if (style === 'frame') {
+          // the chosen design (option 12): cream card in a red frame, old-English masthead, Birthday Edition ribbon; no branch colours
+          grid.append(el('div', { class: 'nbadge vert frame', style: `width:${wMm}mm;height:${hMm}mm` },
+            el('div', { class: 'fj', text: journal(p) }),
+            el('div', null, el('span', { class: 'fed', text: np.edition || 'Birthday Edition' })),
+            el('div', { class: 'fdate' }, np.date ? el('span', { text: np.date }) : null, np.occasion ? el('span', { text: np.occasion }) : null),
+            el('div', { class: 'fname ' + size }, el('span', { text: first2(p) }), sur2(p) ? el('span', { text: sur2(p) }) : null),
+            el('div', { class: 'frel', text: line }),
+            el('div', { class: 'fq' }, q),
+            el('div', { class: 'fscan', text: 'Scan me — see how we’re related' }),
+            el('div', { class: 'ffoot', text: np.ribbon || ('Happy Birthday, ' + cfg.rootTitle + '!') })));
           return;
         }
         if (style === 'plain') {
@@ -1240,7 +1258,17 @@
           el('div', { class: 'step' }, el('b', { text: '2' }), el('span', { text: 'Find your name — or scan your own badge.' })),
           el('div', { class: 'step' }, el('b', { text: '3' }), el('span', { text: 'Scan anyone’s badge to see how you’re related.' })));
         const fitTitle = t => ({ style: `--fit:${Math.min(1, 24 / Math.max(24, t.length)).toFixed(3)}` });
-        if (style === 'press') {
+        if (style === 'frame') {
+          root.append(el('div', { class: 'psign frame' },
+            el('div', { class: 'fj', text: title, style: `font-size:${(44 * Math.min(1, 22 / Math.max(22, title.length))).toFixed(1)}pt` }),
+            el('div', null, el('span', { class: 'fed', text: np.edition || 'Birthday Edition' })),
+            el('div', { class: 'fdate', text: date }),
+            el('div', { class: 'head', text: g ? 'Welcome to the ' + g.name + ' table' : 'Meet the family' }),
+            names ? el('div', { class: 'names', text: names }) : null,
+            steps, q,
+            el('div', { class: 'url', text: base }),
+            el('div', { class: 'ffoot', text: np.ribbon || ('Happy Birthday, ' + cfg.rootTitle + '!') })));
+        } else if (style === 'press') {
           root.append(el('div', { class: 'psign press' },
             el('div', { class: 'pbar' }, el('div', { class: 'pword', text: 'PRESS' }), el('div', { class: 'pjournal', text: title })),
             el('div', { class: 'prule', style: `background:${ruleBg(cols)}` }),
@@ -1278,20 +1306,21 @@
       });
     });
   }
-  function printPoster(size, style) {
+  function printPoster(size, style, theme) {
+    const framed = theme === 'frame';
     const mm = { A4: [297, 210], A3: [420, 297], A2: [594, 420], A1: [841, 594] }[size] || [420, 297];
     const pxPerMm = 96 / 25.4;
     // the poster always shows everyone; pick the paper direction (and chart shape) that print the cards largest
     let best = null;
     [['landscape', mm[0], mm[1]], ['portrait', mm[1], mm[0]]].forEach(([dir, w, h]) => {
-      const pw = (w - 16) * pxPerMm, ph = (h - 16) * pxPerMm - 60;
+      const pw = (w - 16) * pxPerMm, ph = (h - 16) * pxPerMm - (framed ? 150 : 60);
       const L = style === 'sun' ? FT.layoutSun(fam.people, fam.rootId, { centerChild: sunTopId(), familyName })
         : FT.layoutTree(fam.people, fam.rootId, { split: bestChartSplit(pw + 40, ph + 30, new Set()), centerChild: centreFamilyId() });
       const W = L.width + L.opts.padX + L.opts.padR, H = L.height + 2 * L.opts.padY;
       const k = Math.min(pw / W, ph / H);
       if (!best || k > best.k) best = { dir, L, W, H, k };
     });
-    doPrint('p-poster', size + ' ' + best.dir, root => {
+    doPrint('p-poster' + (framed ? ' p-frame' : ''), size + ' ' + best.dir, root => {
       const keepPath = path, keepLay = lay, keepT = Object.assign({}, t);
       path = null; lay = best.L; drawTree();
       const clone = $('stage').cloneNode(true);
@@ -1304,8 +1333,13 @@
       clone.querySelectorAll('[id]').forEach(n => { n.id = 'pp-' + n.id; });
       clone.querySelectorAll('textPath').forEach(tp => tp.setAttribute('href', '#pp-' + tp.getAttribute('href').slice(1)));
       const wrap = el('div', { class: 'pposter-wrap', style: `width:${best.W * best.k}px;height:${best.H * best.k}px;margin:0 auto` }, clone);
-      root.append(el('h1', { class: 'pposter-title', text: cfg.title }), wrap);
-      if (opt.colours && branchColour.size) root.append(el('div', { class: 'pposter-key' }, el('b', { text: cfg.rootTitle + '’s children:' }), [...branchColour.keys()].map(id =>
+      const np = cfg.newspaper || {};
+      if (framed) root.append(el('div', { class: 'pposter-head' },
+        el('div', { class: 'fj', text: np.masthead || cfg.title }),
+        el('div', { class: 'fdate', text: [np.date, np.occasion].filter(Boolean).join(' · ') })), wrap,
+        el('div', { class: 'pposter-foot', text: np.ribbon || ('Happy Birthday, ' + cfg.rootTitle + '!') }));
+      else root.append(el('h1', { class: 'pposter-title', text: cfg.title }), wrap);
+      if (!framed && opt.colours && branchColour.size) root.append(el('div', { class: 'pposter-key' }, el('b', { text: cfg.rootTitle + '’s children:' }), [...branchColour.keys()].map(id =>
         el('span', { style: `--br:${branchColour.get(id)}` }, el('i'), display(fam.people.get(id))))));
       lay = keepLay; path = keepPath; drawTree(); t = keepT; apply();
     });

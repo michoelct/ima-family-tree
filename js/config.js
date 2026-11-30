@@ -24,7 +24,7 @@ window.FT_CONFIG = {
   // The newspaper-style name badges (they match the newspaper birthday cake).
   // Leave date empty to leave it off the badge.
   newspaper: {
-    masthead: 'The Ima Journal',
+    masthead: 'The Ima Family Journal',
     volume: 'Vol. I',
     edition: 'Special Birthday Edition',
     date: 'Sunday, December 6, 2026',

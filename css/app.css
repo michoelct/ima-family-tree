@@ -469,6 +469,41 @@ body.news .lines .tree-line { stroke: #6d6656; }
 .nbadge.vert.plain .rel { font-family: 'Inter', Arial, sans-serif; font-style: normal; font-weight: 600; font-size: calc(7.5pt * var(--k)); color: var(--plum-600); border-top: 0; }
 .nbadge.vert.plain .cap { font-style: normal; color: #777; }
 
+/* ---------- the chosen design (option 12): The Ima Family Journal, red frame ---------- */
+.nbadge.vert.frame { --red: #b3121f; --deep: #7c0b14; background: #fbf6ee; color: #2a1215; border: calc(2.2mm * var(--k)) solid var(--red); outline-offset: 0;
+  padding: calc(2mm * var(--k)) calc(2mm * var(--k)) 0; font-family: 'Inter', Arial, sans-serif; }
+.nbadge.vert.frame .fj { font-family: 'UnifrakturMaguntia', 'Old Standard TT', serif; font-size: calc(14pt * var(--k)); line-height: 1.1; color: var(--red); }
+.nbadge.vert.frame .fed { display: inline-block; margin-top: calc(1.2mm * var(--k)); background: var(--red); color: #fff; font-size: calc(5pt * var(--k)); letter-spacing: calc(1.2pt * var(--k));
+  text-transform: uppercase; font-weight: 800; padding: calc(.7mm * var(--k)) calc(2.2mm * var(--k)); }
+.nbadge.vert.frame .fdate { display: flex; flex-direction: column; font-size: calc(4.8pt * var(--k)); font-weight: 700; letter-spacing: .5pt; text-transform: uppercase; color: var(--deep);
+  line-height: 1.35; margin-top: calc(1.2mm * var(--k)); }
+.nbadge.vert.frame .fname { font-family: 'Abril Fatface', 'Playfair Display', serif; font-size: calc(20pt * var(--k)); line-height: 1; margin-top: calc(2mm * var(--k)); }
+.nbadge.vert.frame .fname.s1 { font-size: calc(17pt * var(--k)); } .nbadge.vert.frame .fname.s2 { font-size: calc(14pt * var(--k)); } .nbadge.vert.frame .fname.s3 { font-size: calc(11.5pt * var(--k)); }
+.nbadge.vert.frame .fname span { display: block; overflow-wrap: anywhere; }
+.nbadge.vert.frame .frel { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: calc(7.5pt * var(--k)); color: var(--red); margin-top: calc(1mm * var(--k)); line-height: 1.2; }
+.nbadge.vert.frame .fq { width: calc(26mm * var(--k)); height: calc(26mm * var(--k)); margin: auto auto 0; background: #fff; padding: 1.1mm; border: .3mm solid #e6d9c8; }
+.nbadge.vert.frame .fq .q { width: 100%; height: 100%; } .nbadge.vert.frame .fq svg { width: 100%; height: 100%; display: block; }
+.nbadge.vert.frame .fscan { font-size: calc(5.3pt * var(--k)); color: #7a5a5d; margin-top: calc(.6mm * var(--k)); font-weight: 600; }
+.nbadge.vert.frame .ffoot { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: calc(9pt * var(--k)); color: var(--red); border-top: .3mm solid var(--red);
+  margin-top: calc(1.2mm * var(--k)); padding: calc(.9mm * var(--k)) 0 calc(1.2mm * var(--k)); flex-shrink: 0; }
+/* the matching table sign */
+.psign.frame { --red: #b3121f; --deep: #7c0b14; background: #fbf6ee; color: #2a1215; border: 7mm solid var(--red); padding: 8mm 10mm 0; font-family: 'Inter', Arial, sans-serif; }
+.psign.frame .fj { font-family: 'UnifrakturMaguntia', 'Old Standard TT', serif; font-size: 44pt; line-height: 1.05; color: var(--red); white-space: nowrap; }
+.psign.frame .fed { display: inline-block; margin-top: 4mm; background: var(--red); color: #fff; font-size: 12pt; letter-spacing: 3pt; text-transform: uppercase; font-weight: 800; padding: 1.5mm 6mm; }
+.psign.frame .fdate { font-size: 12pt; font-weight: 700; letter-spacing: 1pt; text-transform: uppercase; color: var(--deep); margin-top: 4mm; }
+.psign.frame .head { font-family: 'Abril Fatface', 'Playfair Display', serif; font-weight: 400; font-size: 36pt; margin-top: 7mm; color: #2a1215; }
+.psign.frame .names { font-family: 'Playfair Display', serif; color: var(--red); }
+.psign.frame .cols { border-color: var(--red); margin: 6mm 0; }
+.psign.frame .step + .step { border-color: var(--red); }
+.psign.frame .step b { color: var(--red); }
+.psign.frame .q { width: 92mm; height: 92mm; border: .5mm solid #e6d9c8; }
+.psign.frame .ffoot { margin-top: auto; font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 26pt; color: var(--red); border-top: .5mm solid var(--red); padding: 3mm 0 5mm; }
+/* the poster heading in the same design */
+.pposter-head { text-align: center; margin: 0 0 4mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.pposter-head .fj { font-family: 'UnifrakturMaguntia', 'Old Standard TT', serif; font-size: 40pt; line-height: 1.05; color: #b3121f; }
+.pposter-head .fdate { font-family: 'Inter', Arial, sans-serif; font-size: 11pt; font-weight: 700; letter-spacing: 1pt; text-transform: uppercase; color: #7c0b14; margin-top: 2mm; }
+.pposter-foot { text-align: center; font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 24pt; color: #b3121f; margin-top: 4mm; }
+
 /* ---------- scanner ---------- */
 .scan-fab { position: absolute; left: 12px; bottom: 12px; z-index: 5; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 20px;
   border: 0; border-radius: 999px; background: var(--plum-800); color: #fff; font-weight: 700; font-size: 15px; box-shadow: 0 10px 24px -8px rgba(74,31,49,.6); }
