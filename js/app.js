@@ -1161,13 +1161,17 @@
           const first = nm.split(' ').includes(surname) ? nm.replace(new RegExp('\\s*' + surname.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'), '') || nm : nm;
           const longest = Math.max(first.length, surname.length);
           const fit = longest > 13 ? 'f3' : longest > 10 ? 'f2' : longest > 7 ? 'f1' : '';
-          grid.append(box('press',
-            el('div', { class: 'pbar' }, el('div', { text: 'PRESS' }), el('div', { class: 'pjournal', text: journal(p) })),
-            el('div', { class: 'prule' }),
+          // the Ima Journal press pass: red bar, the date of the party, name, QR, and the birthday wish at the foot (no branch colours)
+          grid.append(el('div', { class: 'nbadge vert press', style: `width:${wMm}mm;height:${hMm}mm` },
+            el('div', { class: 'pbar' }, el('div', { class: 'pword', text: 'PRESS' }), el('div', { class: 'pjournal', text: journal(p) })),
+            el('div', { class: 'pdate' },
+              np.date ? el('span', { text: np.date }) : null,
+              np.occasion ? el('span', { text: np.occasion }) : null),
             el('div', { class: 'pname ' + fit }, el('span', { text: first }), surname && surname !== first ? el('span', { text: surname }) : null),
             el('div', { class: 'pline', text: line }),
             el('div', { class: 'pq' }, q),
-            el('div', { class: 'pfoot', text: 'Scan me — see how we’re related' })));
+            el('div', { class: 'pscan', text: 'Scan me — see how we’re related' }),
+            el('div', { class: 'pfoot', text: np.ribbon || ('Happy Birthday, ' + cfg.rootTitle + '!') })));
           return;
         }
         if (style === 'plain') {

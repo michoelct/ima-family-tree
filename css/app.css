@@ -434,18 +434,32 @@ body.news .lines .tree-line { stroke: #6d6656; }
 .nbadge.vert .q { width: calc(30mm * var(--k)); height: calc(30mm * var(--k)); }
 .nbadge.vert .cap { font-size: calc(5.8pt * var(--k)); margin-top: calc(0.6mm * var(--k)); }
 .nbadge.vert .ribbon { font-size: calc(8pt * var(--k)); }
-/* upright press pass */
-.nbadge.vert.press { padding: 0; }
-.nbadge.vert.press .pbar { font-size: calc(26pt * var(--k)); letter-spacing: calc(2pt * var(--k)); padding: calc(2.6mm * var(--k)) 0 calc(2mm * var(--k)); }
-.nbadge.vert.press .pjournal { font-size: calc(5pt * var(--k)); letter-spacing: calc(0.8pt * var(--k)); padding: 0 1.5mm; }
+/* upright press pass — the Ima Journal: red, cream and ink; no branch colours */
+.nbadge.vert.press { padding: 0; background: #fbf6ee; color: #2a1215; font-family: 'Inter', Arial, sans-serif; --red: #b3121f; --deep: #7c0b14; }
+.nbadge.vert.press .pbar { background: var(--red); color: #fff; text-align: center; padding: calc(2mm * var(--k)) 0 calc(1.6mm * var(--k)); flex-shrink: 0;
+  border-bottom: calc(0.9mm * var(--k)) solid var(--deep); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.nbadge.vert.press .pword { font-weight: 800; font-size: calc(25pt * var(--k)); letter-spacing: calc(3pt * var(--k)); line-height: 1; padding-left: calc(3pt * var(--k)); }
+.nbadge.vert.press .pjournal { font-family: 'Playfair Display', Georgia, serif; font-weight: 900; font-size: calc(8pt * var(--k)); letter-spacing: calc(1.4pt * var(--k));
+  text-transform: uppercase; margin-top: calc(0.8mm * var(--k)); opacity: 1; padding: 0 1.5mm; }
+.nbadge.vert.press .pdate { display: flex; flex-direction: column; align-items: center; gap: 0; margin: calc(1.6mm * var(--k)) calc(3mm * var(--k)) 0;
+  padding: calc(0.9mm * var(--k)) 0; border-top: 0.25mm solid var(--deep); border-bottom: 0.25mm solid var(--deep);
+  font-weight: 700; font-size: calc(4.9pt * var(--k)); letter-spacing: calc(0.5pt * var(--k)); text-transform: uppercase; color: var(--deep); line-height: 1.35; }
+.nbadge.vert.press .pdate i { font-style: normal; color: var(--red); font-size: calc(4.4pt * var(--k)); }
 .nbadge.vert.press .pname { flex: none; display: flex; flex-direction: column; font-weight: 800; font-size: calc(21pt * var(--k)); line-height: 1.02; letter-spacing: -0.3pt;
-  padding: calc(3mm * var(--k)) calc(2.5mm * var(--k)) 0; }
+  padding: calc(2mm * var(--k)) calc(2.5mm * var(--k)) 0; color: #2a1215; }
 .nbadge.vert.press .pname.f1 { font-size: calc(18pt * var(--k)); } .nbadge.vert.press .pname.f2 { font-size: calc(15pt * var(--k)); } .nbadge.vert.press .pname.f3 { font-size: calc(12pt * var(--k)); }
 .nbadge.vert.press .pname span { overflow-wrap: anywhere; }
-.nbadge.vert.press .pline { font-weight: 600; font-size: calc(7pt * var(--k)); color: #3a4668; line-height: 1.2; padding: calc(1.4mm * var(--k)) calc(2.5mm * var(--k)) 0; }
-.nbadge.vert.press .pq { width: calc(34mm * var(--k)); height: calc(34mm * var(--k)); margin: auto auto 0; }
-.nbadge.vert.press .pfoot { background: #0f1e45; color: #fff; font-weight: 700; font-size: calc(6pt * var(--k)); letter-spacing: 0.3pt; padding: calc(1.4mm * var(--k)) 1mm;
-  margin-top: calc(2mm * var(--k)); flex-shrink: 0; }
+.nbadge.vert.press .pname span + span { color: var(--red); }
+.nbadge.vert.press .pline { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 700; font-size: calc(7.5pt * var(--k)); color: #5a2a2e; line-height: 1.2;
+  padding: calc(1.2mm * var(--k)) calc(2.5mm * var(--k)) 0; }
+.nbadge.vert.press .pq { width: calc(28mm * var(--k)); height: calc(28mm * var(--k)); margin: auto auto 0; background: #fff; padding: 1.2mm; box-sizing: border-box;
+  border: 0.3mm solid #e6d9c8; }
+.nbadge.vert.press .pq .q { width: 100%; height: 100%; }
+.nbadge.vert.press .pq svg { width: 100%; height: 100%; display: block; }
+.nbadge.vert.press .pscan { font-size: calc(5.4pt * var(--k)); font-weight: 600; letter-spacing: 0.2pt; color: #7a5a5d; margin-top: calc(0.8mm * var(--k)); }
+.nbadge.vert.press .pfoot { background: var(--red); color: #fff; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 700; font-size: calc(9pt * var(--k));
+  letter-spacing: 0.2pt; padding: calc(1.1mm * var(--k)) 1mm calc(1.3mm * var(--k)); margin-top: calc(1.4mm * var(--k)); flex-shrink: 0;
+  border-top: calc(0.9mm * var(--k)) solid var(--deep); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 /* upright plain */
 .nbadge.vert.plain { background: #fff; font-family: 'Inter', Arial, sans-serif; color: #222; }
 .nbadge.vert.plain.br { border-top: calc(2.4mm * var(--k)) solid var(--br); }
