@@ -1183,7 +1183,8 @@
         }
         if (style === 'frame') {
           // the chosen design (option 12): cream card in a red frame, old-English masthead, Birthday Edition ribbon; no branch colours
-          grid.append(el('div', { class: 'nbadge vert frame', style: `width:${wMm}mm;height:${hMm}mm` },
+          const brId = branchOf.get(p.id);
+          grid.append(el('div', { class: 'nbadge vert frame', style: `width:${wMm}mm;height:${hMm}mm`, 'data-branch': brId ? display(fam.people.get(brId)) : '', 'data-family': brId ? surnameOf(fam.people.get(brId)) : '', 'data-spouse': brId && fam.people.get(brId).spouse ? surnameOf(fam.people.get(fam.people.get(brId).spouse)) : '' },
             el('div', { class: 'fj', text: journal(p) }),
             el('div', null, el('span', { class: 'fed', text: np.edition || 'Birthday Edition' })),
             el('div', { class: 'fdate' }, np.date ? el('span', { text: np.date }) : null, np.occasion ? el('span', { text: np.occasion }) : null),
