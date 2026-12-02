@@ -1036,6 +1036,12 @@
       el('option', { value: 'all', text: (cfg.newspaper && cfg.newspaper.masthead || 'The Family Journal') + ' — the same on every badge' }),
       el('option', { value: 'own', text: 'Each person’s own family name — e.g. “The Worch Family Journal”' }));
     mast.value = store.get('ft.badgeMast') || 'all';
+    const bmark = el('select', { 'aria-label': 'Branch colours on the badges' },
+      el('option', { value: 'none', text: 'None — every badge the same red' }),
+      el('option', { value: 'mark', text: 'Branch diamond beside the QR code — red card' }),
+      el('option', { value: 'card', text: 'Branch diamond beside the QR code — card in the branch colour' }));
+    bmark.value = store.get('ft.badgeBranch') || 'none';
+    bmark.onchange = () => store.set('ft.badgeBranch', bmark.value);
     mast.onchange = () => store.set('ft.badgeMast', mast.value);
     const num = (v, d) => { const n = parseFloat(v); return n >= 40 && n <= 150 ? n : d; };
     // card shape: sideways (landscape holders) or upright (the 60 x 90 mm vertical holders: card 57 x 87 mm)
@@ -1070,6 +1076,8 @@
         el('label', { text: 'Badge style' }), style,
         el('p', { class: 'muted', text: 'Upright cards for the vertical badge holders (60 × 90 mm sleeve).' }), sizeRow,
         el('label', { text: 'Newspaper name on the badges' }), mast,
+        el('label', { text: 'Branch colours (red frame design)' }), bmark,
+        el('p', { class: 'muted', text: 'A small four-part diamond in the tree’s colours, one part for each of ' + cfg.rootTitle + '’s children: your family’s part sits on top in full colour, the others faded. ' + cfg.rootTitle + '’s own badge shows all four.' }),
         el('p', { class: 'muted', text: 'Measure the clear slot inside one holder (below the zip strip) and set the card 2–3 mm smaller each way. Print one page and slide a card in before printing them all.' }),
         el('div', { class: 'row' },
           el('button', { class: 'btn primary', onclick: () => printBadges(style.value, sz()[0], sz()[1], mast.value, orient.value) }, '🏷️ Name badges (' + people.length + ')'),
@@ -1210,7 +1218,8 @@
     const first2 = p => split2(p)[0], sur2 = p => (split2(p)[1] !== split2(p)[0] ? split2(p)[1] : '');
     const np = cfg.newspaper || {};
     const journal = p => (mastMode === 'own' ? 'The ' + surnameOf(p) + ' Family Journal' : (np.masthead || 'The Family Journal'));
-    doPrint('p-badges p-news' + (shop ? ' p-shop p-shop-' + (style === 'frame' || style === 'press' ? style : 'plain') : ''), shop ? `${wMm + 2 * BLEED}mm ${hMm + 2 * BLEED}mm` : 'A4 portrait', root => {
+    const shopKind = style === 'frame' && store.get('ft.badgeBranch') === 'card' ? 'card' : style === 'frame' || style === 'press' ? style : 'plain';
+    doPrint('p-badges p-news' + (shop ? ' p-shop p-shop-' + shopKind : ''), shop ? `${wMm + 2 * BLEED}mm ${hMm + 2 * BLEED}mm` : 'A4 portrait', root => {
       const grid = el('div', { class: 'nbadges' + (shop ? ' shop' : '') });
       grid.style.gridTemplateColumns = `repeat(${shop ? 1 : Math.max(1, Math.floor(194 / wMm))}, ${wMm}mm)`;
       grid.style.setProperty('--k', String(Math.min(wMm / 57, hMm / 87)));
@@ -1242,13 +1251,15 @@
         if (style === 'frame') {
           // the chosen design (option 12): cream card in a red frame, old-English masthead, Birthday Edition ribbon; no branch colours
           const brId = branchOf.get(p.id);
-          grid.append(el('div', { class: 'nbadge vert frame', style: `width:${wMm}mm;height:${hMm}mm`, 'data-branch': brId ? display(fam.people.get(brId)) : '', 'data-family': brId ? surnameOf(fam.people.get(brId)) : '', 'data-spouse': brId && fam.people.get(brId).spouse ? surnameOf(fam.people.get(fam.people.get(brId).spouse)) : '' },
+          const bm = store.get('ft.badgeBranch') || 'none', fq = el('div', { class: 'fq' }, q);
+          const cardCol = bm === 'card' && brId ? branchColour.get(brId) : '';
+          grid.append(el('div', { class: 'nbadge vert frame' + (bm !== 'none' ? ' bmk' : ''), style: `width:${wMm}mm;height:${hMm}mm` + (cardCol ? `;--red:${cardCol};--deep:color-mix(in srgb, ${cardCol} 62%, #000)` : '') + (brId ? `;--own:${branchColour.get(brId)}` : ''), 'data-branch': brId ? display(fam.people.get(brId)) : '', 'data-family': brId ? surnameOf(fam.people.get(brId)) : '', 'data-spouse': brId && fam.people.get(brId).spouse ? surnameOf(fam.people.get(fam.people.get(brId).spouse)) : '' },
             el('div', { class: 'fj', text: journal(p) }),
             el('div', null, el('span', { class: 'fed', text: np.edition || 'Birthday Edition' })),
             el('div', { class: 'fdate' }, np.date ? el('span', { text: np.date }) : null, np.occasion ? el('span', { text: np.occasion }) : null),
             el('div', { class: 'fname ' + size }, el('span', { text: first2(p) }), sur2(p) ? el('span', { text: sur2(p) }) : null),
             el('div', { class: 'frel', text: line }),
-            el('div', { class: 'fq' }, q),
+            bm !== 'none' ? el('div', { class: 'qrow' }, el('div', { class: 'side' }, branchMark(brId)), fq, el('div', { class: 'side' }, branchLabel(brId))) : fq,
             el('div', { class: 'fscan', text: 'Scan me — see how we’re related' }),
             el('div', { class: 'ffoot', text: np.ribbon || ('Happy Birthday, ' + cfg.rootTitle + '!') })));
           return;
@@ -1278,11 +1289,36 @@
           el('div', { class: 'ribbon', text: np.ribbon || ('Happy Birthday, ' + cfg.rootTitle + '!') })));
       });
       if (shop) {
+        const edges = [...grid.children].map(c => (c.style.getPropertyValue('--red') || '').trim());
         const edge = style === 'frame' ? '#b3121f' : style === 'press' ? '#0f1e45' : '#f5eedc';
-        [...grid.children].forEach(card => grid.replaceChild(el('div', { class: 'bleed', style: `width:${wMm + 2 * BLEED}mm;height:${hMm + 2 * BLEED}mm;background:${edge}` }, card.cloneNode(true)), card));
+        [...grid.children].forEach((card, i) => grid.replaceChild(el('div', { class: 'bleed', style: `width:${wMm + 2 * BLEED}mm;height:${hMm + 2 * BLEED}mm;background:${edges[i] || edge}` }, card.cloneNode(true)), card));
       }
       root.append(grid);
     }, shop ? '0' : null);
+  }
+  // The branch diamond on the badges: one part for each of Ima's children, in the tree's colours. The person's own
+  // family's part is always at the top, lifted out and in full colour; the other three follow clockwise in age
+  // order, faded. Ima's own badge (no branch) shows all four in full colour, the eldest at the top.
+  function branchMark(brId) {
+    const kids = [...branchColour.keys()];
+    if (!kids.length) return null;
+    const start = brId && kids.includes(brId) ? kids.indexOf(brId) : 0;
+    const dirs = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+    const parts = kids.slice(0, 4).map((_, i) => kids[(start + i) % kids.length]).map((id, i) => {
+      const [dx, dy] = dirs[i], c = [dx * 23, dy * 23], r = 21, mine = !!brId && id === brId;
+      const pop = mine ? 13 : 0;
+      const t = `translate(${dx * pop},${dy * pop})` + (mine ? ` translate(${c[0]},${c[1]}) scale(1.12) translate(${-c[0]},${-c[1]})` : '');
+      return { mine, svg: `<path d="M${c[0]},${c[1] - r}L${c[0] + r},${c[1]}L${c[0]},${c[1] + r}L${c[0] - r},${c[1]}Z" transform="${t}" fill="${branchColour.get(id)}" fill-opacity="${!brId || mine ? 1 : .28}" stroke="${mine ? '#fbf6ee' : 'none'}" stroke-width="${mine ? 3.5 : 0}" stroke-linejoin="round"/>` };
+    }).sort((a, b) => a.mine - b.mine);
+    const box = el('div', { class: 'mk' });
+    box.innerHTML = `<svg viewBox="-66 -66 132 132">${parts.map(x => x.svg).join('')}</svg>`;
+    return box;
+  }
+  function branchLabel(brId) {
+    if (!brId) return el('div', { class: 'lbl' }, 'All four', el('em', { text: 'families' }));
+    const b = fam.people.get(brId);
+    const sur = surnameOf(b);
+    return el('div', { class: 'lbl' + (sur.length > 8 ? ' long' : '') }, sur, el('em', { text: display(b) + '’s family' }));
   }
   /** The table sign: a newspaper front page with one big QR code, matching the badges. */
   // The colour key, said gently: the four colours are simply Ima's children (never "<name>'s family").

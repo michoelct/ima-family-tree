@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8">
 <!-- Renders one print job of the app into this page so headless Chrome can save it as a PDF (used by printer_pack.py).
-     ?job=badges-shop | badges-a4 | sign | signs-family | sun | chart | centre | side   (&paper=A3|A2|A1)  (&sample=1: 9 badges) -->
+     ?job=badges-shop | badges-a4 | sign | signs-family | sun | chart | centre | side   (&paper=A3|A2|A1)  (&sample=1: two badges per branch)  (&branch=none|mark|card) -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Abril+Fatface&family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" id="appCss">
 <style>html, body { margin: 0; padding: 0; }</style>
@@ -25,6 +25,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const click = re => [...d.querySelectorAll('#orgBody button')].find(b => re.test(b.textContent)).click();
   set('Badge style', 'frame');
   set('Name at the top of the badge', 'all');
+  set('Branch colours on the badges', q.get('branch') || 'none');
   if (job === 'badges-shop') click(/printing company/);
   else if (job === 'badges-a4') click(/Name badges/);
   else if (job === 'sign') click(/Table sign/);
@@ -32,7 +33,11 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   else { set('Poster style', job); set('Poster paper size', paper); click(/poster/i); }
   await wait(3000);
   const root = d.getElementById('printRoot');
-  if (q.get('sample')) { const g = root.querySelector('.nbadges'); if (g) [...g.children].slice(9).forEach(c => c.remove()); }
+  if (q.get('sample')) {   // two people from each branch, and Ima
+    const g = root.querySelector('.nbadges'), seen = {};
+    if (g) [...g.children].forEach(c => { const card = c.matches('.nbadge') ? c : c.querySelector('.nbadge'); const k = card.dataset.branch || '';
+      seen[k] = (seen[k] || 0) + 1; if (seen[k] > (k ? 2 : 1)) c.remove(); });
+  }
   document.getElementById('pageStyle').textContent = d.getElementById('pageStyle').textContent;
   const mine = document.createElement('div');
   mine.className = 'print-root'; mine.id = 'printRoot';

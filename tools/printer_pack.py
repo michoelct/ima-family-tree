@@ -31,8 +31,14 @@ CHROME = next((p for p in [r'C:\Program Files\Google\Chrome\Application\chrome.e
 # (file name, job, paper, what it is, how to print it)
 JOBS = [
     ('01 Name badges - for the printer (57x87 mm, 3 mm bleed).pdf', 'badges-shop', None, 'Name badges, one per page',
-     'Finished size 57 x 87 mm (upright). Each page is 63 x 93 mm = the card plus 3 mm bleed on every side: trim every page to 57 x 87 mm, centred. '
+     'Choose ONE of 01, 01b or 01c. Finished size 57 x 87 mm (upright). Each page is 63 x 93 mm = the card plus 3 mm bleed on every side: trim every page to 57 x 87 mm, centred. '
      'Print full colour, one side, on 300-350 gsm silk or matt card. One of each page.'),
+    ('01b Name badges - OPTION branch diamond, red card (57x87 mm, 3 mm bleed).pdf', 'badges-shop&branch=mark', None,
+     'OPTION - the same badges with a small diamond in the family-tree colours beside the QR code',
+     'Choose ONE of 01, 01b or 01c. Printing exactly as 01: page 63 x 93 mm, trim every page to 57 x 87 mm, 300-350 gsm card.'),
+    ('01c Name badges - OPTION branch diamond, card in the branch colour (57x87 mm, 3 mm bleed).pdf', 'badges-shop&branch=card', None,
+     'OPTION - as 01b, but each card's frame is printed in its family branch colour (green, orange, blue or plum)',
+     'Choose ONE of 01, 01b or 01c. Printing exactly as 01; the bleed on each page is in that card's own frame colour.'),
     ('02 Name badges - A4 sheets to cut at home.pdf', 'badges-a4', None, 'The same badges, several to an A4 sheet',
      'Only if printing at home or on an office printer: A4 portrait, print at 100 % (actual size), cut on the grey dashed lines. Not needed by the printing company.'),
     ('03 Table sign - one big QR code (A4).pdf', 'sign', None, 'Table sign with one large QR code',

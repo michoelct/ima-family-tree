@@ -483,6 +483,15 @@ body.news .lines .tree-line { stroke: #6d6656; }
 .nbadge.vert.frame .frel { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: calc(7.5pt * var(--k)); color: var(--red); margin-top: calc(1mm * var(--k)); line-height: 1.2; }
 .nbadge.vert.frame .fq { width: calc(26mm * var(--k)); height: calc(26mm * var(--k)); margin: auto auto 0; background: #fff; padding: 1.1mm; border: .3mm solid #e6d9c8; }
 .nbadge.vert.frame .fq .q { width: 100%; height: 100%; } .nbadge.vert.frame .fq svg { width: 100%; height: 100%; display: block; }
+/* branch diamond beside the QR code (organiser: Branch colours) */
+.nbadge.vert.frame .qrow { display: flex; align-items: flex-end; justify-content: center; gap: calc(1.6mm * var(--k)); margin-top: auto; }
+.nbadge.vert.frame .qrow .fq { margin: 0; flex-shrink: 0; width: calc(23mm * var(--k)); height: calc(23mm * var(--k)); }
+.nbadge.vert.frame .qrow .side { width: calc(13mm * var(--k)); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: .5mm; }
+.nbadge.vert.frame .mk { width: calc(13mm * var(--k)); height: calc(13mm * var(--k)); }
+.nbadge.vert.frame .mk svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.nbadge.vert.frame .lbl { font-family: Inter, sans-serif; font-weight: 800; font-size: calc(4.3pt * var(--k)); letter-spacing: .3pt; text-transform: uppercase; line-height: 1.25; color: var(--own, var(--deep)); text-align: center; overflow-wrap: anywhere; }
+.nbadge.vert.frame .lbl.long { font-size: calc(3.5pt * var(--k)); letter-spacing: 0; overflow-wrap: normal; }
+.nbadge.vert.frame .lbl em { display: block; font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; text-transform: none; letter-spacing: 0; font-size: calc(5.6pt * var(--k)); color: #2a1215; }
 .nbadge.vert.frame .fscan { font-size: calc(5.3pt * var(--k)); color: #7a5a5d; margin-top: calc(.6mm * var(--k)); font-weight: 600; }
 .nbadge.vert.frame .ffoot { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: calc(9pt * var(--k)); color: var(--red); border-top: .3mm solid var(--red);
   margin-top: calc(1.2mm * var(--k)); padding: calc(.9mm * var(--k)) 0 calc(1.2mm * var(--k)); flex-shrink: 0; }
@@ -585,5 +594,5 @@ body.news .lines .tree-line { stroke: #6d6656; }
 .nbadges.shop .bleed:last-child { break-after: auto; page-break-after: auto; }
 .nbadges.shop .nbadge { outline: none; }
 /* the page itself in the edge colour, so nothing white shows round the bleed; no paper colour under the frame */
-@media print { body.p-shop-frame { background: #b3121f !important; } body.p-shop-press { background: #0f1e45 !important; } body.p-shop-plain { background: #f5eedc !important; } }
+@media print { body.p-shop-frame { background: #b3121f !important; } body.p-shop-press { background: #0f1e45 !important; } body.p-shop-plain { background: #f5eedc !important; } body.p-shop-card { background: none !important; } }
 .nbadges.shop .nbadge { background-clip: padding-box; }
