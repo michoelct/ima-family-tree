@@ -578,3 +578,12 @@ body.news .lines .tree-line { stroke: #6d6656; }
 .path-bar .path-focus { min-width: auto; padding: 0 12px; font-weight: 700; white-space: nowrap; border: 1px solid rgba(255,255,255,.55); }
 @media (max-width: 759px) { .path-bar { gap: 6px; padding: 8px 10px; } .path-bar .path-focus, .path-bar .path-scan { padding: 0 9px; font-size: 13px; } }
 @media (max-width: 759px) { .path-text strong { font-size: 14px; line-height: 1.2; } .path-text span { font-size: 11px; } }
+
+/* badges for a printing company: one card per page, centred on a page 3 mm bigger each way (the bleed) */
+.nbadges.shop { display: block; }
+.nbadges.shop .bleed { display: flex; align-items: center; justify-content: center; break-after: page; page-break-after: always; overflow: hidden; }
+.nbadges.shop .bleed:last-child { break-after: auto; page-break-after: auto; }
+.nbadges.shop .nbadge { outline: none; }
+/* the page itself in the edge colour, so nothing white shows round the bleed; no paper colour under the frame */
+@media print { body.p-shop-frame { background: #b3121f !important; } body.p-shop-press { background: #0f1e45 !important; } body.p-shop-plain { background: #f5eedc !important; } }
+.nbadges.shop .nbadge { background-clip: padding-box; }

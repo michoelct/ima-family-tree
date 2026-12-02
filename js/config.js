@@ -12,6 +12,26 @@ window.FT_CONFIG = {
   rootName: 'Shulamit Feder',   // the person the tree grows from
   rootTitle: 'Ima',             // what everyone calls her
   childOrder: ['Malca', 'Eli', 'Moish', 'Sara'],   // Ima's children in age order, oldest first: every view but the Sun
+  // The order of the children inside each family, oldest first: [the family (a path down from one of Ima's
+  // children), [its children]]. A name that cannot be found shows under Data check on the organiser page.
+  familyOrder: [
+    ['Malca > Esther Rochel', ['Shaindy', 'Shiffi', 'Laila', 'Sarala', 'Aliza', 'Adina', 'Avi', 'Rosie']],
+    ['Malca > Esther Rochel > Shaindy', ['Chaya', 'Eliezer']],
+    ['Malca > Esther Rochel > Shiffi', ['Moshe', 'Aliza', 'Simcha']],
+    ['Malca > Esther Rochel > Laila', ['Ari', 'Bella']],
+    ['Malca > Esther Rochel > Sarala', ['Becca']],
+    ['Malca > Esther Rochel > Aliza', ['Dovid']],
+    ['Malca > Devora', ['Faige', 'Mimi', 'Esther', 'Kelly', 'Avi', 'Aliza']],
+    ['Malca > Devora > Faige', ['Lea', 'Dalia', 'Eitan']],
+    ['Malca > Devora > Mimi', ['Yosef Ariel']],
+    ['Malca > Devora > Esther', ['Moshe', 'Dov']],
+    ['Malca > Shoni', ['Shragie', 'Ari', 'Faigy', 'Sarala']],
+    ['Malca > Michoel', ['Leba', 'Binyamin', 'Avrahom', 'Zevi', 'Simcha']],   // Chully & Aviva
+    ['Malca > Mindy', ['Avrumi', 'Aryeh', 'Rikki', 'Shaindy', 'Pinny']],
+    ['Malca > Mindy > Avrumi', ['Menachem']],
+    ['Malca > Mindy > Aryeh', ['Binyamin Zev']],
+    ['Malca > Mindy > Rikki', ['Menachem']],
+  ],
   centerFamily: '',             // a child whose family sits in the middle of the chart and the tree opens on (empty = age order, opens on Ima)
   sunTop: 'Moish',              // this child sits at the top (12 o'clock) of the Sun view
 

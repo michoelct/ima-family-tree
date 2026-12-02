@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Renders one print job of the app into this page so headless Chrome can save it as a PDF (used by printer_pack.py).
+     ?job=badges-shop | badges-a4 | sign | signs-family | sun | chart | centre | side   (&paper=A3|A2|A1)  (&sample=1: 9 badges) -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Abril+Fatface&family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" id="appCss">
+<style>html, body { margin: 0; padding: 0; }</style>
+<style id="pageStyle"></style>
+</head><body>
+<script>
+const q = new URLSearchParams(location.search), job = q.get('job') || 'badges-shop', paper = q.get('paper') || 'A3', v = q.get('v') || Date.now();
+document.getElementById('appCss').href = '../css/app.css?v=' + v;
+const f = document.createElement('iframe');
+f.src = '../index.html?v=' + v + '#organizer';
+f.style.cssText = 'position:absolute;left:-6000px;top:0;width:1400px;height:1000px';
+document.body.append(f);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+(async () => {
+  await new Promise(r => f.addEventListener('load', r));
+  const w = f.contentWindow, d = f.contentDocument;
+  w.print = () => {};
+  for (let i = 0; i < 150 && !d.querySelector('#orgBody select'); i++) await wait(200);
+  await (d.fonts ? d.fonts.ready : Promise.resolve());
+  const sel = n => [...d.querySelectorAll('#orgBody select')].find(s => s.getAttribute('aria-label') === n);
+  const set = (n, val) => { const s = sel(n); s.value = val; s.onchange && s.onchange(); };
+  const click = re => [...d.querySelectorAll('#orgBody button')].find(b => re.test(b.textContent)).click();
+  set('Badge style', 'frame');
+  set('Name at the top of the badge', 'all');
+  if (job === 'badges-shop') click(/printing company/);
+  else if (job === 'badges-a4') click(/Name badges/);
+  else if (job === 'sign') click(/Table sign/);
+  else if (job === 'signs-family') click(/each family name/);
+  else { set('Poster style', job); set('Poster paper size', paper); click(/poster/i); }
+  await wait(3000);
+  const root = d.getElementById('printRoot');
+  if (q.get('sample')) { const g = root.querySelector('.nbadges'); if (g) [...g.children].slice(9).forEach(c => c.remove()); }
+  document.getElementById('pageStyle').textContent = d.getElementById('pageStyle').textContent;
+  const mine = document.createElement('div');
+  mine.className = 'print-root'; mine.id = 'printRoot';
+  mine.innerHTML = root.innerHTML;
+  d.body.classList.forEach(c => { if (c === 'printing' || c.startsWith('p-')) document.body.classList.add(c); });
+  f.remove();
+  document.body.append(mine);
+  await document.fonts.ready;
+  document.title = 'ready ' + (mine.querySelectorAll('.nbadge').length || '');
+})();
+</script></body></html>

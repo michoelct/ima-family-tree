@@ -127,6 +127,37 @@
     const cols = new Map(branchColour); branchColour = new Map();
     kids.map(p => p.id).sort((a, b) => fam.people.get(a).order - fam.people.get(b).order).forEach(id => { if (cols.has(id)) branchColour.set(id, cols.get(id)); });
   }
+  // The order of children inside each family (cfg.familyOrder: [path, [children...]] — the path walks down from one of
+  // Ima's children, e.g. 'Malca > Esther Rochel'; names are badge names, first names, the start of the full name or
+  // a near spelling). Children not in a list keep their place after the listed ones. A name that cannot be found is
+  // listed under Data check, never guessed.
+  function applyFamilyOrder() {
+    const P = id => fam.people.get(id);
+    const kidsOf = p => [...new Set(p.children.concat(p.spouse && P(p.spouse) ? P(p.spouse).children : []))].map(P).filter(Boolean);
+    const words = p => [p.badge, display(p), p.name.split(' ')[0], p.name].filter(Boolean).map(FT.norm);
+    const find = (list, n, where) => {
+      const w = FT.norm(n);
+      let hit = list.filter(p => words(p).includes(w));
+      if (!hit.length) hit = list.filter(p => FT.norm(p.name).startsWith(w + ' ') || FT.norm(p.name).startsWith(w));
+      if (!hit.length) hit = list.filter(p => words(p).slice(0, 3).some(x => x.length > 3 && FT.lev(x, w) <= 1));
+      // a nickname written at the end of the full name in the sheet ('Eliyahu Shraga Feivish Newhouse  Shragie')
+      if (!hit.length) hit = list.filter(p => p.name.split(/\s+/).map(FT.norm).includes(w));
+      if (hit.length === 1) return hit[0];
+      fam.warnings.push({ kind: 'Family order', text: `“${n}” ${hit.length ? 'matches more than one person' : 'not found'} in ${where}.` });
+      return null;
+    };
+    const root = P(fam.rootId);
+    (cfg.familyOrder || []).forEach(([path, names]) => {
+      let p = root, where = cfg.rootTitle + '’s children';
+      for (const step of String(path).split('>').map(x => x.trim()).filter(Boolean)) { p = p && find(kidsOf(p), step, where); where = step + '’s children'; }
+      if (!p) return;
+      const kids = kidsOf(p);
+      const want = names.map(n => find(kids, n, display(p) + '’s children')).filter(Boolean);
+      const slots = kids.map(k => k.order).sort((a, b) => a - b);
+      const rank = k => { const i = want.indexOf(k); return i < 0 ? want.length + slots.indexOf(k.order) : i; };
+      kids.slice().sort((a, b) => rank(a) - rank(b)).forEach((k, i) => { k.order = slots[i]; });
+    });
+  }
   // ---------- render all ----------
   function render() {
     fam = FT.buildFamily({ familyRows: data.familyRows, friendRows: data.friendRows, extras: cfg.extras, rootName: cfg.rootName, corrections: cfg.corrections, sexes: cfg.sexes });
@@ -137,6 +168,7 @@
       .sort((a, b) => fam.people.get(a).order - fam.people.get(b).order)
       .forEach((c, i) => branchColour.set(c, BRANCH_COLOURS[i % BRANCH_COLOURS.length]));
     applyChildOrder();
+    applyFamilyOrder();
     renderBranchBar();
     if (!collapseReady) { collapseReady = true; defaultCollapse(currentMode()); }
     relayout();
@@ -1042,7 +1074,9 @@
         el('div', { class: 'row' },
           el('button', { class: 'btn primary', onclick: () => printBadges(style.value, sz()[0], sz()[1], mast.value, orient.value) }, '🏷️ Name badges (' + people.length + ')'),
           el('button', { class: 'btn', onclick: () => printSign(style.value, mast.value, false) }, '🪧 Table sign (one big QR)'),
+          el('button', { class: 'btn', onclick: () => printUprightBadges(style.value, sz()[0], sz()[1], mast.value, true) }, '🖨️ Badges for a printing company'),
           el('button', { class: 'btn', onclick: () => printSign(style.value, mast.value, true) }, '🪧 A sign for each family name (' + familyNameGroups().length + ')')),
+        el('p', { class: 'muted', text: '“Badges for a printing company” gives one badge per page with 3 mm bleed — choose “Save as PDF” and send the file; ask them to trim every page to the card size. The other buttons print on A4 at home.' }),
         el('p', { class: 'muted', text: 'The signs use the same style as the badges. “A sign for each family name” makes one page per surname on the badges — e.g. The Fass Family Journal — for family tables.' }),
         el('label', { text: 'Tree poster' }), pstyle,
         el('label', { text: 'Paper' }), paper,
@@ -1057,13 +1091,13 @@
       el('p', { style: 'text-align:center;margin-top:20px' }, el('a', { class: 'link', href: '#tree' }, '← Back to the tree')));
   }
 
-  function doPrint(cls, page, build) {
+  function doPrint(cls, page, build, margin) {
     const root = $('printRoot');
     root.textContent = '';
     build(root);
     let st = $('pageStyle');
     if (!st) { st = el('style', { id: 'pageStyle' }); document.head.append(st); }
-    st.textContent = `@page { size: ${page}; margin: 8mm; }`;
+    st.textContent = `@page { size: ${page}; margin: ${margin || '8mm'}; }`;
     const classes = ['printing'].concat(cls.split(/\s+/).filter(Boolean));
     document.body.classList.add(...classes);
     const done = () => { document.body.classList.remove(...classes); root.textContent = ''; window.removeEventListener('afterprint', done); };
@@ -1161,7 +1195,10 @@
   }
   /** Upright badges for the vertical holders (default card 57 x 87 mm), in every style:
    *  newspaper, press pass and plain. --k scales the type with the card (1 = 57 x 87 mm). */
-  function printUprightBadges(style, wMm, hMm, mastMode) {
+  /** shop = true: for a printing company — one badge per page, the page 3 mm bigger than the card on every side
+   *  (bleed, in the card's edge colour) and no margin, so the printer trims each page to exactly wMm x hMm. */
+  function printUprightBadges(style, wMm, hMm, mastMode, shop) {
+    const BLEED = 3;
     const base = appUrl();
     // the name split into first name(s) and family name, for the two-line name
     const split2 = p => { const nm = display(p), s = surnameOf(p);
@@ -1169,9 +1206,9 @@
     const first2 = p => split2(p)[0], sur2 = p => (split2(p)[1] !== split2(p)[0] ? split2(p)[1] : '');
     const np = cfg.newspaper || {};
     const journal = p => (mastMode === 'own' ? 'The ' + surnameOf(p) + ' Family Journal' : (np.masthead || 'The Family Journal'));
-    doPrint('p-badges p-news', 'A4 portrait', root => {
-      const grid = el('div', { class: 'nbadges' });
-      grid.style.gridTemplateColumns = `repeat(${Math.max(1, Math.floor(194 / wMm))}, ${wMm}mm)`;
+    doPrint('p-badges p-news' + (shop ? ' p-shop p-shop-' + (style === 'frame' || style === 'press' ? style : 'plain') : ''), shop ? `${wMm + 2 * BLEED}mm ${hMm + 2 * BLEED}mm` : 'A4 portrait', root => {
+      const grid = el('div', { class: 'nbadges' + (shop ? ' shop' : '') });
+      grid.style.gridTemplateColumns = `repeat(${shop ? 1 : Math.max(1, Math.floor(194 / wMm))}, ${wMm}mm)`;
       grid.style.setProperty('--k', String(Math.min(wMm / 57, hMm / 87)));
       badgePeople().forEach(p => {
         const q = el('div', { class: 'q' }); q.append(qrSvg(base + '?p=' + encodeURIComponent(p.id), 4));
@@ -1236,8 +1273,12 @@
           el('div', { class: 'cap', text: 'Scan me — see how we’re related' }),
           el('div', { class: 'ribbon', text: np.ribbon || ('Happy Birthday, ' + cfg.rootTitle + '!') })));
       });
+      if (shop) {
+        const edge = style === 'frame' ? '#b3121f' : style === 'press' ? '#0f1e45' : '#f5eedc';
+        [...grid.children].forEach(card => grid.replaceChild(el('div', { class: 'bleed', style: `width:${wMm + 2 * BLEED}mm;height:${hMm + 2 * BLEED}mm;background:${edge}` }, card.cloneNode(true)), card));
+      }
       root.append(grid);
-    });
+    }, shop ? '0' : null);
   }
   /** The table sign: a newspaper front page with one big QR code, matching the badges. */
   // The colour key, said gently: the four colours are simply Ima's children (never "<name>'s family").
