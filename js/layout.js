@@ -66,7 +66,7 @@
           .sort((a, b) => P(a).order - P(b).order)
           .forEach(c => { if (!claimed.has(c)) u.stepKids.push(build(c, gen + 1)); });
       }
-      if (gen === rootGen && o.centerChild) centreChild(u, o.centerChild);
+      if (gen === rootGen && o.centerChild) centreChild(u, o.centerChild, o.besideChild);
       u.hasKids = u.kids.length + u.stepKids.length > 0;
       if (u.hasKids && collapsed.has(u.members[0])) { u.more = countUnits(u.kids) + countUnits(u.stepKids); u.kids = []; u.stepKids = []; }
       u.leaf = !u.kids.length && !u.stepKids.length && !u.more;
@@ -85,10 +85,13 @@
     }
 
     // move one child's family to the middle: the place where the other families' widths are most even on each side
-    function centreChild(u, id) {
+    // opts.besideChild = one more child who stays right next to it (just before it), so a small family is not alone at an edge
+    function centreChild(u, id, besideId) {
       const i = u.kids.findIndex(k => k.members[0] === id);
       if (i < 0 || u.kids.length < 3) return;
       const c = u.kids.splice(i, 1)[0];
+      const j = besideId && besideId !== id ? u.kids.findIndex(k => k.members[0] === besideId) : -1;
+      const b = j >= 0 ? u.kids.splice(j, 1)[0] : null;
       const total = u.kids.reduce((s, k) => s + k.width, 0);
       let best = 0, bestD = Infinity, left = 0;
       for (let pos = 0; pos <= u.kids.length; pos++) {
@@ -96,7 +99,7 @@
         if (d < bestD) { bestD = d; best = pos; }
         if (pos < u.kids.length) left += u.kids[pos].width;
       }
-      u.kids.splice(best, 0, c);
+      if (b) u.kids.splice(best, 0, b, c); else u.kids.splice(best, 0, c);
     }
 
     // ----- chart part -----

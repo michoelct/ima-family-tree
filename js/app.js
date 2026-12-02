@@ -187,6 +187,8 @@
   }
   // the child at the top (12 o'clock) of the Sun view (cfg.sunTop, else the centre family)
   const sunTopId = () => centreFamilyId(cfg.sunTop || cfg.centerFamily || '');
+  // the child kept right beside the centre family in the chart views (cfg.besideCenter), so a small family is not alone at an edge
+  const besideId = () => (cfg.besideCenter ? centreFamilyId(cfg.besideCenter) : null);
   // one shade of a branch colour per family: 0 = the colour itself, then lighter / darker in turn
   const SHADES = [0, 0.35, -0.28, 0.58, -0.45, 0.18, -0.14, 0.72];
   function shadeOf(hex, k) {
@@ -218,13 +220,13 @@
   }
   function layoutFor(mode) {
     const centerChild = centreFamilyId();
-    if (mode === 'list') return FT.layoutTree(fam.people, fam.rootId, { split: rootGen(), collapsed, centerChild, only: lineOnly() });
+    if (mode === 'list') return FT.layoutTree(fam.people, fam.rootId, { split: rootGen(), collapsed, centerChild, besideChild: besideId(), only: lineOnly() });
     if (mode === 'family') {
       const w = vp.getBoundingClientRect().width || window.innerWidth;
       return FT.layoutFamily(fam.people, focusFor(), { maxW: Math.max(320, Math.min(1100, w - 28)) });
     }
     if (mode === 'sun') return FT.layoutSun(fam.people, fam.rootId, { centerChild: sunTopId(), familyName });
-    return FT.layoutTree(fam.people, fam.rootId, { split: 99, collapsed, centerChild, only: lineOnly() });
+    return FT.layoutTree(fam.people, fam.rootId, { split: 99, collapsed, centerChild, besideChild: besideId(), only: lineOnly() });
   }
   // 'focus on the line': while a line between two people is lit up, the Generations and List views draw only the
   // people on it (with their husbands / wives and their parents up to the top), so the line is short and close together.
@@ -1313,7 +1315,7 @@
    *  so two drawings on one page don't share curve ids. */
   function treeForPrint(kind, boxW, boxH, prefix, only) {
     const L = kind === 'sun' ? FT.layoutSun(fam.people, fam.rootId, { centerChild: sunTopId(), familyName })
-      : FT.layoutTree(fam.people, fam.rootId, { split: bestChartSplit(boxW + 40, boxH + 30, new Set(), only), centerChild: only ? null : centreFamilyId(), only: only || null });
+      : FT.layoutTree(fam.people, fam.rootId, { split: bestChartSplit(boxW + 40, boxH + 30, new Set(), only), centerChild: only ? (besideId() && only.has(besideId()) ? besideId() : null) : centreFamilyId(), besideChild: only ? null : besideId(), only: only || null });
     const W = L.width + L.opts.padX + L.opts.padR, H = L.height + 2 * L.opts.padY;
     const k = Math.min(boxW / W, boxH / H);
     const keepPath = path, keepLay = lay, keepT = Object.assign({}, t);
@@ -1348,7 +1350,10 @@
       if (kind === 'side') {
         // the family split over the two facing pages: Ima's children in their order, about half the people on each page
         const root = fam.people.get(fam.rootId);
-        const kids = root.children.slice();
+        const kids = root.children.slice().sort((x, y) => fam.people.get(x).order - fam.people.get(y).order);
+        // the child kept beside the centre family (cfg.besideCenter) sits second here, between the first two families
+        const bi = kids.indexOf(besideId());
+        if (bi > 1) kids.splice(1, 0, kids.splice(bi, 1)[0]);
         const size = id => [...branchOf.values()].filter(b => b === id).length || 1;
         const total = kids.reduce((n, id) => n + size(id), 0);
         let acc = 0, cut = kids.length - 1;
@@ -1386,7 +1391,7 @@
     [['landscape', mm[0], mm[1]], ['portrait', mm[1], mm[0]]].forEach(([dir, w, h]) => {
       const pw = (w - 16) * pxPerMm, ph = (h - 16) * pxPerMm - (framed ? 150 : 60);
       const L = style === 'sun' ? FT.layoutSun(fam.people, fam.rootId, { centerChild: sunTopId(), familyName })
-        : FT.layoutTree(fam.people, fam.rootId, { split: bestChartSplit(pw + 40, ph + 30, new Set()), centerChild: centreFamilyId() });
+        : FT.layoutTree(fam.people, fam.rootId, { split: bestChartSplit(pw + 40, ph + 30, new Set()), centerChild: centreFamilyId(), besideChild: besideId() });
       const W = L.width + L.opts.padX + L.opts.padR, H = L.height + 2 * L.opts.padY;
       const k = Math.min(pw / W, ph / H);
       if (!best || k > best.k) best = { dir, L, W, H, k };
