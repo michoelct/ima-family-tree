@@ -15,6 +15,10 @@ window.FT_CONFIG = {
   // The order of the children inside each family, oldest first: [the family (a path down from one of Ima's
   // children), [its children]]. A name that cannot be found shows under Data check on the organiser page.
   familyOrder: [
+    ['Malca', ['Esther Rochel', 'Devora', 'Shoni', 'Mindy', 'Michoel', 'Leah', 'Sruly', 'Dovy']],
+    ['Eli', ['Rochella', 'Dovy', 'Yossi', 'Esti']],   // Yossi before Esti on purpose, so he is not on his own at the end
+    ['Sara', ['Mordy', 'Tzvi', 'Michoel', 'Yehudis', 'ET', 'Dovid']],
+    ['Sara > Michoel', ['Naomi', 'Toss', 'Groovy', 'Rivki', 'YA YA', 'Simcha']],
     ['Malca > Esther Rochel', ['Shaindy', 'Shiffi', 'Laila', 'Sarala', 'Aliza', 'Adina', 'Avi', 'Rosie']],
     ['Malca > Esther Rochel > Shaindy', ['Chaya', 'Eliezer']],
     ['Malca > Esther Rochel > Shiffi', ['Moshe', 'Aliza', 'Simcha']],
