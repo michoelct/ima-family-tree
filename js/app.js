@@ -1097,6 +1097,10 @@
     build(root);
     let st = $('pageStyle');
     if (!st) { st = el('style', { id: 'pageStyle' }); document.head.append(st); }
+    // Chrome knows only A3-A5 by name: give every A size in millimetres, so A2 / A1 posters keep their real size
+    const A = { A1: [594, 841], A2: [420, 594], A3: [297, 420], A4: [210, 297] };
+    const m = /^(A[1-4])\s+(portrait|landscape)$/.exec(page);
+    if (m) { const d = A[m[1]]; page = m[2] === 'landscape' ? `${d[1]}mm ${d[0]}mm` : `${d[0]}mm ${d[1]}mm`; }
     st.textContent = `@page { size: ${page}; margin: ${margin || '8mm'}; }`;
     const classes = ['printing'].concat(cls.split(/\s+/).filter(Boolean));
     document.body.classList.add(...classes);
