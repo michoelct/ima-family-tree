@@ -11,8 +11,8 @@ window.FT_CONFIG = {
 
   rootName: 'Shulamit Feder',   // the person the tree grows from
   rootTitle: 'Ima',             // what everyone calls her
-  centerFamily: 'Malca',        // this child's family sits in the middle of the chart, and the tree opens on it
-  besideCenter: 'Moish',        // this child sits right beside the centre family (between Sara and Eli) in every view but the Sun
+  childOrder: ['Malca', 'Eli', 'Moish', 'Sara'],   // Ima's children in age order, oldest first: every view but the Sun
+  centerFamily: '',             // a child whose family sits in the middle of the chart and the tree opens on (empty = age order, opens on Ima)
   sunTop: 'Moish',              // this child sits at the top (12 o'clock) of the Sun view
 
   // How often an open page checks the sheet for new rows (seconds)

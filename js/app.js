@@ -113,6 +113,20 @@
     $('appSub').textContent = `${family.length} people${friends.length ? ' · ' + friends.length + ' friends' : ''} · ${gens} generations`;
   }
 
+  // Ima's children in age order (cfg.childOrder: badge or full names, oldest first). Their sheet order is kept in
+  // order0 for the Sun, which keeps its own arrangement; every other view and list follows the age order.
+  // Colours stay with each child; the colour chips follow the age order.
+  function applyChildOrder() {
+    const root = fam.people.get(fam.rootId);
+    const want = (cfg.childOrder || []).map(n => centreFamilyId(n)).filter(Boolean);
+    if (!root || !want.length) return;
+    const kids = root.children.map(id => fam.people.get(id));
+    const slots = kids.map(p => p.order).sort((a, b) => a - b);
+    const rank = id => { const i = want.indexOf(id); return i < 0 ? want.length + slots.indexOf(fam.people.get(id).order) : i; };
+    kids.slice().sort((a, b) => rank(a.id) - rank(b.id)).forEach((p, i) => { p.order0 = p.order; p.order = slots[i]; });
+    const cols = new Map(branchColour); branchColour = new Map();
+    kids.map(p => p.id).sort((a, b) => fam.people.get(a).order - fam.people.get(b).order).forEach(id => { if (cols.has(id)) branchColour.set(id, cols.get(id)); });
+  }
   // ---------- render all ----------
   function render() {
     fam = FT.buildFamily({ familyRows: data.familyRows, friendRows: data.friendRows, extras: cfg.extras, rootName: cfg.rootName, corrections: cfg.corrections, sexes: cfg.sexes });
@@ -122,6 +136,7 @@
     (fam.people.get(fam.rootId) ? fam.people.get(fam.rootId).children : []).slice()
       .sort((a, b) => fam.people.get(a).order - fam.people.get(b).order)
       .forEach((c, i) => branchColour.set(c, BRANCH_COLOURS[i % BRANCH_COLOURS.length]));
+    applyChildOrder();
     renderBranchBar();
     if (!collapseReady) { collapseReady = true; defaultCollapse(currentMode()); }
     relayout();

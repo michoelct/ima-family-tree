@@ -131,7 +131,7 @@
       const u = { members, depth, kids: [] };
       const kidIds = [];
       members.forEach(m => P(m).children.forEach(c => { if (!claimed.has(c) && !kidIds.includes(c) && onTree(P(c))) kidIds.push(c); }));
-      kidIds.sort(byOrder(people));
+      kidIds.sort((a, b) => { const x = people.get(a), y = people.get(b); return (x.order0 != null ? x.order0 : x.order || 0) - (y.order0 != null ? y.order0 : y.order || 0); }); // the Sun keeps the sheet order
       // a couple's children sit under the parent(s) they come from: the first card's own children, then the
       // children of both, then the second card's own children (e.g. Ben's children from his first marriage on his side)
       if (members.length === 2) {
