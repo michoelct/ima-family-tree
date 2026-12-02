@@ -2,6 +2,7 @@
 for the printing company, and one zip with everything.
 
 Run:  python tools/printer_pack.py            (writes to Downloads/"Ima Journal - printer pack")
+      python tools/printer_pack.py --no-newspaper   (without the newspaper centrefold / side-by-side trees)
       python tools/printer_pack.py OUTDIR
 
 Needs Google Chrome and pymupdf (pip install pymupdf). It serves the app from this folder on a free local port,
@@ -23,6 +24,8 @@ from functools import partial
 import pymupdf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+NO_NEWSPAPER = '--no-newspaper' in sys.argv   # leave out the newspaper centrefold and side-by-side trees
+sys.argv = [a for a in sys.argv if a != '--no-newspaper']
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.expanduser('~'), 'Downloads', 'Ima Journal - printer pack')
 CHROME = next((p for p in [r'C:\Program Files\Google\Chrome\Application\chrome.exe',
                            r'C:\Program Files (x86)\Google\Chrome\Application\chrome.exe',
@@ -49,7 +52,7 @@ JOBS = [
 for n, (job, title) in enumerate([('sun', 'Poster - the Sun (the whole family in one circle)'),
                                   ('chart', 'Poster - Generations (one row per generation)'),
                                   ('centre', 'Newspaper centrefold - the whole tree across two facing pages'),
-                                  ('side', 'Newspaper side by side - the family split over two facing pages')]):
+                                  ('side', 'Newspaper side by side - the family split over two facing pages')][:2 if NO_NEWSPAPER else 4]):
     for paper in ('A3', 'A2', 'A1'):
         JOBS.append((f'{5 + n:02d} {title.split(" - ")[0]} - {title.split(" - ")[1].split(" (")[0]} ({paper}).pdf'.replace('/', '-'), job, paper, title,
                      f'{paper} (portrait or landscape - see Page size), full colour, print at 100 % (actual size, no "fit to page"). Satin or matt poster paper, 170-200 gsm, or foam board for display. '
