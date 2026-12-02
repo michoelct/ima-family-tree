@@ -11,7 +11,8 @@ window.FT_CONFIG = {
 
   rootName: 'Shulamit Feder',   // the person the tree grows from
   rootTitle: 'Ima',             // what everyone calls her
-  childOrder: ['Malca', 'Eli', 'Moish', 'Sara'],   // Ima's children in age order, oldest first: every view but the Sun
+  childOrder: ['Malca', 'Eli', 'Moish', 'Sara'],
+  sameColour: { Moish: 'Eli' },   // Moish in Eli's colour: Ima's two sons share the Feder name, so Moish does not stand alone   // Ima's children in age order, oldest first: every view but the Sun
   // The order of the children inside each family, oldest first: [the family (a path down from one of Ima's
   // children), [its children]]. A name that cannot be found shows under Data check on the organiser page.
   familyOrder: [

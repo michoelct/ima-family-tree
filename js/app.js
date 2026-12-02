@@ -168,6 +168,9 @@
       .sort((a, b) => fam.people.get(a).order - fam.people.get(b).order)
       .forEach((c, i) => branchColour.set(c, BRANCH_COLOURS[i % BRANCH_COLOURS.length]));
     applyChildOrder();
+    // a child drawn in a sibling's colour (cfg.sameColour: { Moish: 'Eli' } - Ima's two sons, both Feder)
+    Object.entries(cfg.sameColour || {}).forEach(([who, as]) => { const a = centreFamilyId(who), b = centreFamilyId(as);
+      if (a && b && branchColour.has(b)) branchColour.set(a, branchColour.get(b)); });
     applyFamilyOrder();
     renderBranchBar();
     if (!collapseReady) { collapseReady = true; defaultCollapse(currentMode()); }
