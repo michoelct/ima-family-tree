@@ -1334,7 +1334,8 @@
   function familyNameGroups() {
     const g = new Map();
     badgePeople().filter(p => p.kind !== 'friend').forEach(p => { const n = surnameOf(p), k = FT.norm(n); if (!g.has(k)) g.set(k, { name: n, people: [] }); g.get(k).people.push(p); });
-    return [...g.values()];
+    // within a family name, the older generations first (Ima, then her children - so Moish sits beside Eli on the Feder sign, not at the end)
+    return [...g.values()].map(x => ({ name: x.name, people: x.people.map((p, i) => [p, i]).sort((a, b) => ((a[0].gen || 9) - (b[0].gen || 9)) || a[1] - b[1]).map(e => e[0]) }));
   }
   /**
    * The table sign, in the same style as the badges (newspaper, press pass or plain).
