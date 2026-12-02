@@ -1414,7 +1414,7 @@
    *  so two drawings on one page don't share curve ids. */
   function treeForPrint(kind, boxW, boxH, prefix, only) {
     const L = kind === 'sun' ? FT.layoutSun(fam.people, fam.rootId, { centerChild: sunTopId(), familyName })
-      : FT.layoutTree(fam.people, fam.rootId, { split: bestChartSplit(boxW + 40, boxH + 30, new Set(), only), centerChild: only ? (besideId() && only.has(besideId()) ? besideId() : null) : centreFamilyId(), besideChild: only ? null : besideId(), only: only || null });
+      : FT.layoutTree(fam.people, fam.rootId, { split: 99 /* printed trees are always fully expanded: every generation a row */, centerChild: only ? (besideId() && only.has(besideId()) ? besideId() : null) : centreFamilyId(), besideChild: only ? null : besideId(), only: only || null });
     const W = L.width + L.opts.padX + L.opts.padR, H = L.height + 2 * L.opts.padY;
     const k = Math.min(boxW / W, boxH / H);
     const keepPath = path, keepLay = lay, keepT = Object.assign({}, t);
