@@ -28,10 +28,11 @@ window.FT_CONFIG = {
     ['Malca > Shoni', ['Shragie', 'Ari', 'Faigy', 'Sarala']],
     ['Malca > Leah', ['Shay', 'Sara', 'Avi', 'Dina', 'Simcha']],
     ['Malca > Sruly', ['Esther', 'Shainy', 'Avi', 'Simcha']],
+    ['Malca > Dovy', ['Ezra', 'Simcha', 'Binyamin', 'Shaindy', 'Shimmy', 'Chaya']],
     ['Malca > Michoel', ['Leba', 'Binyamin', 'Avrahom', 'Zevi', 'Simcha']],   // Chully & Aviva
     ['Malca > Mindy', ['Avrumi', 'Aryeh', 'Rikki', 'Shaindy', 'Pinny']],
     ['Malca > Mindy > Avrumi', ['Menachem']],
-    ['Malca > Mindy > Aryeh', ['Binyamin Zev']],
+    ['Malca > Mindy > Aryeh', ['Binyomin']],
     ['Malca > Mindy > Rikki', ['Menachem']],
   ],
   centerFamily: '',             // a child whose family sits in the middle of the chart and the tree opens on (empty = age order, opens on Ima)
@@ -66,8 +67,6 @@ window.FT_CONFIG = {
   // name replaces the entry here automatically.
   extras: [
     { name: 'Simcha Feder z"l', badge: 'Aba', spouse: 'Shulamit Feder', gen: 1 },
-    { name: 'Chana Malca Fass', badge: 'Malca', parent1: 'Shulamit Feder', parent2: 'Simcha Feder z"l', spouse: 'Menachem Tzvi Fass', gen: 2 },
-    // new addition (Aryeh & Chana Kohn's son) — leaves this list by itself once his row is in the sheet
-    { name: 'Binyamin Zev Kohn', badge: 'Binyamin Zev', parent1: 'Moshe Aryeh Kohn', parent2: 'Chana Tova Kohn', gen: 5 }
+    { name: 'Chana Malca Fass', badge: 'Malca', parent1: 'Shulamit Feder', parent2: 'Simcha Feder z"l', spouse: 'Menachem Tzvi Fass', gen: 2 }
   ]
 };

@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-11-22T05:48:56.385Z",
+ "fetchedAt": "2026-12-02T06:08:00.602Z",
  "familyRows": [
   [
    "Person ID",
@@ -637,8 +637,8 @@
    "Aviva",
    "Spouse / Partner",
    "3 - Grandchildren",
-   "Michelle Penchansky",
-   "Richard Albert  Penchansky",
+   "",
+   "",
    "Michoel Fass"
   ],
   [
@@ -813,7 +813,7 @@
   ],
   [
    "FAM-081",
-   "Shifra Rabinovitz",
+   "Shifra Rabinovits",
    "Shiffi",
    "Family Member (Child / Descendant)",
    "4 - Great-Grandchildren",
@@ -823,7 +823,7 @@
   ],
   [
    "FAM-082",
-   "Avrahom Shlomo Rabinovitz",
+   "Avrahom Shlomo Rabinovits",
    "Avi",
    "Spouse / Partner",
    "4 - Great-Grandchildren",
@@ -833,7 +833,7 @@
   ],
   [
    "FAM-083",
-   "Moshe Nachman Rabinovitz",
+   "Moshe Nachman Rabinovits",
    "Moshe",
    "Family Member (Child / Descendant)",
    "5 - Great-Great-Grandchildren",
@@ -843,7 +843,7 @@
   ],
   [
    "FAM-084",
-   "Fraida Aliza Rabinovitz",
+   "Fraida Aliza Rabinovits",
    "Aliza",
    "Family Member (Child / Descendant)",
    "5 - Great-Great-Grandchildren",
@@ -853,7 +853,7 @@
   ],
   [
    "FAM-085",
-   "Simcha Rabinovitz",
+   "Simcha Rabinovits",
    "Simcha",
    "Family Member (Child / Descendant)",
    "5 - Great-Great-Grandchildren",
@@ -987,8 +987,8 @@
    "Faige",
    "Family Member (Child / Descendant)",
    "4 - Great-Grandchildren",
-   "Menachem Tzvi Fass",
-   "Chana Malca Fass",
+   "Zev Aryeh Friedman",
+   "Devorah Friedman",
    "Yaakov Jeidel"
   ],
   [
@@ -1069,7 +1069,7 @@
    "4 - Great-Grandchildren",
    "Zev Aryeh Friedman",
    "Devorah Friedman",
-   ""
+   "Yisroel Goldberg"
   ],
   [
    "FAM-107",
@@ -1189,6 +1189,416 @@
    "4 - Great-Grandchildren",
    "",
    "Shoshana Blima Newhouse",
+   ""
+  ],
+  [
+   "FAM-119",
+   "Tzvi Chaimovitz",
+   "Tzvi",
+   "Family Member (Child / Descendant)",
+   "3 - Grandchildren",
+   "Sara Chaimovitz ",
+   "Berish Chaimovitz (z\"l)",
+   "Chedva Chaimovitz"
+  ],
+  [
+   "FAM-120",
+   "Chedva Chaimovitz",
+   "Chedva",
+   "Spouse / Partner",
+   "3 - Grandchildren",
+   "",
+   "",
+   "Tzvi Chaimovitz"
+  ],
+  [
+   "FAM-121",
+   "Rachel Chaimovitz ",
+   "Rachel ",
+   "Family Member (Child / Descendant)",
+   "4 - Great-Grandchildren",
+   "Tzvi Chaimovitz",
+   "Chedva Chaimovitz",
+   ""
+  ],
+  [
+   "FAM-122",
+   "Tzipporah Rosa Chaimovitz",
+   "Tzipora ",
+   "",
+   "4 - Great-Grandchildren",
+   "Tzvi Chaimovitz",
+   "Chedva Chaimovitz",
+   ""
+  ],
+  [
+   "FAM-123",
+   "Menachem Chaimovitz",
+   "Manny",
+   "Family Member (Child / Descendant)",
+   "4 - Great-Grandchildren",
+   "Tzvi Chaimovitz",
+   "Chedva Chaimovitz",
+   ""
+  ],
+  [
+   "FAM-124",
+   " Tammar Chaimovitz",
+   "Tammy ",
+   "",
+   "4 - Great-Grandchildren",
+   "Tzvi Chaimovitz",
+   "Chedva Chaimovitz",
+   ""
+  ],
+  [
+   "FAM-125",
+   "Ayala Rus Chaimovitz",
+   "Ayala",
+   "",
+   "4 - Great-Grandchildren",
+   "Tzvi Chaimovitz",
+   "Chedva Chaimovitz",
+   ""
+  ],
+  [
+   "FAM-126",
+   "Batsheva Chaimovitz",
+   "Batsheva ",
+   "",
+   "4 - Great-Grandchildren",
+   "Tzvi Chaimovitz",
+   "Chedva Chaimovitz",
+   ""
+  ],
+  [
+   "FAM-127",
+   "Avrohom Mordechai Chaimovitz",
+   "Mordy",
+   "Family Member (Child / Descendant)",
+   "3 - Grandchildren",
+   "Sara Chaimovitz ",
+   "Berish Chaimovitz (z\"l)",
+   "Hindy Chaimovitz "
+  ],
+  [
+   "FAM-128",
+   "Hindy Chaimovitz ",
+   "Hindy",
+   "Spouse / Partner",
+   "3 - Grandchildren",
+   "",
+   "",
+   "Avrohom Mordechai Chaimovitz"
+  ],
+  [
+   "FAM-129",
+   "Bracha Tehilla Chaimovitz",
+   "Bracha Tehila",
+   "Family Member (Child / Descendant)",
+   "4 - Great-Grandchildren",
+   "Avrohom Mordechai Chaimovitz",
+   "Hindy Chaimovitz ",
+   ""
+  ],
+  [
+   "FAM-130",
+   "Yakov Zev Chaimovitz",
+   "Yakov Zev",
+   "Family Member (Child / Descendant)",
+   "4 - Great-Grandchildren",
+   "Avrohom Mordechai Chaimovitz",
+   "Hindy Chaimovitz ",
+   ""
+  ],
+  [
+   "FAM-131",
+   "Aryeh Chaimovitz ",
+   "Aryeh ",
+   "Family Member (Child / Descendant)",
+   "4 - Great-Grandchildren",
+   "Avrohom Mordechai Chaimovitz",
+   "Hindy Chaimovitz ",
+   ""
+  ],
+  [
+   "FAM-132",
+   "Yosef Bentzion Meir Chaimovitz",
+   "Yossi ",
+   "Family Member (Child / Descendant)",
+   "4 - Great-Grandchildren",
+   "Avrohom Mordechai Chaimovitz",
+   "Hindy Chaimovitz ",
+   ""
+  ],
+  [
+   "FAM-133",
+   "Esther Zelda Chaimovitz",
+   "",
+   "Family Member (Child / Descendant)",
+   "4 - Great-Grandchildren",
+   "Avrohom Mordechai Chaimovitz",
+   "Hindy Chaimovitz ",
+   ""
+  ],
+  [
+   "FAM-134",
+   "Chana Ahuva Chaimovitz",
+   "Huvi",
+   "Family Member (Child / Descendant)",
+   "4 - Great-Grandchildren",
+   "Avrohom Mordechai Chaimovitz",
+   "Hindy Chaimovitz ",
+   ""
+  ],
+  [
+   "FAM-135",
+   "Simcha Chaimovitz ",
+   "",
+   "Family Member (Child / Descendant)",
+   "4 - Great-Grandchildren",
+   "Avrohom Mordechai Chaimovitz",
+   "Hindy Chaimovitz ",
+   ""
+  ],
+  [
+   "FAM-136",
+   "Yehudis Yachnes",
+   "Hudis",
+   "Family Member (Child / Descendant)",
+   "3 - Grandchildren",
+   "Sara Chaimovitz ",
+   "Berish Chaimovitz (z\"l)",
+   "Benyamin Shalom Yachnes "
+  ],
+  [
+   "FAM-137",
+   "Benyamin Shalom Yachnes ",
+   "Ben",
+   "Spouse / Partner",
+   "3 - Grandchildren",
+   "",
+   "",
+   "Yehudis Yachnes"
+  ],
+  [
+   "FAM-138",
+   "Nechama Yachnes",
+   "",
+   "Family Member (Child / Descendant)",
+   "4 - Great-Grandchildren",
+   "Benyamin Shalom Yachnes ",
+   "Benyamin Shalom Yachnes ",
+   ""
+  ],
+  [
+   "FAM-139",
+   "Chaim Yachnes",
+   "",
+   "Family Member (Child / Descendant)",
+   "4 - Great-Grandchildren",
+   "Benyamin Shalom Yachnes ",
+   "Benyamin Shalom Yachnes ",
+   ""
+  ],
+  [
+   "FAM-140",
+   "Yael Bracha Yachnes",
+   "Yali",
+   "Family Member (Child / Descendant)",
+   "4 - Great-Grandchildren",
+   "Benyamin Shalom Yachnes ",
+   "Benyamin Shalom Yachnes ",
+   ""
+  ],
+  [
+   "FAM-141",
+   "Chaya Shayna Yachnes",
+   "Chaya",
+   "Family Member (Child / Descendant)",
+   "4 - Great-Grandchildren",
+   "Benyamin Shalom Yachnes ",
+   "Benyamin Shalom Yachnes ",
+   ""
+  ],
+  [
+   "FAM-142",
+   "Aryeh Leib Yachnes",
+   "Aryeh/ Ari",
+   "Family Member (Child / Descendant)",
+   "4 - Great-Grandchildren",
+   "Benyamin Shalom Yachnes ",
+   "Benyamin Shalom Yachnes ",
+   ""
+  ],
+  [
+   "FAM-143",
+   "Tzipora Rosa Yachnes",
+   "Tzipora",
+   "Family Member (Child / Descendant)",
+   "4 - Great-Grandchildren",
+   "Yehudis Yachnes",
+   "Benyamin Shalom Yachnes ",
+   ""
+  ],
+  [
+   "FAM-144",
+   "Adina Tova Yachnes",
+   "Adina",
+   "Family Member (Child / Descendant)",
+   "4 - Great-Grandchildren",
+   "Yehudis Yachnes",
+   "Benyamin Shalom Yachnes ",
+   ""
+  ],
+  [
+   "FAM-145",
+   "Simcha Yachnes",
+   "",
+   "Family Member (Child / Descendant)",
+   "4 - Great-Grandchildren",
+   "Yehudis Yachnes",
+   "Benyamin Shalom Yachnes ",
+   ""
+  ],
+  [
+   "FAM-146",
+   "Dov Ber Fass",
+   "Dovy",
+   "Family Member (Child / Descendant)",
+   "3 - Grandchildren",
+   "Heshy Fass",
+   "Malca Fass",
+   "Chanie Fass"
+  ],
+  [
+   "FAM-147",
+   "Chanie Fass",
+   "Chanie",
+   "Spouse / Partner",
+   "3 - Grandchildren",
+   "",
+   "",
+   "Dovy Fass"
+  ],
+  [
+   "FAM-148",
+   "Chaim Ezra Fass",
+   "Ezra",
+   "Family Member (Child / Descendant)",
+   "4 - Great-Grandchildren",
+   "Dovy Fass",
+   "Chanie Fass",
+   ""
+  ],
+  [
+   "FAM-149",
+   "Simcha Fass",
+   "Simcha",
+   "Family Member (Child / Descendant)",
+   "4 - Great-Grandchildren",
+   "Dovy Fass",
+   "Chanie Fass",
+   ""
+  ],
+  [
+   "FAM-150",
+   "Binyamin Fass",
+   "Binyamin",
+   "Family Member (Child / Descendant)",
+   "4 - Great-Grandchildren",
+   "Dovy Fass",
+   "Chanie Fass",
+   ""
+  ],
+  [
+   "FAM-151",
+   "Faiga Shaindel Fass",
+   "Shaindy",
+   "Family Member (Child / Descendant)",
+   "4 - Great-Grandchildren",
+   "Dovy Fass",
+   "Chanie Fass",
+   ""
+  ],
+  [
+   "FAM-152",
+   "Yisroel Shimon Fass",
+   "Shimmy",
+   "Family Member (Child / Descendant)",
+   "4 - Great-Grandchildren",
+   "Dovy Fass",
+   "Chanie Fass",
+   ""
+  ],
+  [
+   "FAM-153",
+   "Chaya Sara Hinda Fass",
+   "Chaya",
+   "Family Member (Child / Descendant)",
+   "4 - Great-Grandchildren",
+   "Dovy Fass",
+   "Chanie Fass",
+   ""
+  ],
+  [
+   "FAM-154",
+   "Yisroel Meir Fass",
+   "Sruly",
+   "Family Member (Child / Descendant)",
+   "3 - Grandchildren",
+   "Menachem Tzvi Fass",
+   "Chana Malca Fass",
+   "Avigayil Fass"
+  ],
+  [
+   "FAM-155",
+   "Avigayil Fass",
+   "Avigayil",
+   "Spouse / Partner",
+   "3 - Grandchildren",
+   "",
+   "",
+   "Yisroel"
+  ],
+  [
+   "FAM-156",
+   "Esther Sara Fass",
+   "Esther",
+   "Family Member (Child / Descendant)",
+   "4 - Great-Grandchildren",
+   "Yisroel Meir Fass",
+   "",
+   ""
+  ],
+  [
+   "FAM-157",
+   "Faiga Shaindel Fass",
+   "Shainy",
+   "Family Member (Child / Descendant)",
+   "4 - Great-Grandchildren",
+   "Yisroel Meir Fass",
+   "",
+   ""
+  ],
+  [
+   "FAM-158",
+   "Avrahom Fass",
+   "Avi",
+   "Family Member (Child / Descendant)",
+   "4 - Great-Grandchildren",
+   "Yisroel Meir Fass",
+   "",
+   ""
+  ],
+  [
+   "FAM-159",
+   "Simcha Fass",
+   "Simcha",
+   "Family Member (Child / Descendant)",
+   "4 - Great-Grandchildren",
+   "Yisroel Meir Fass",
+   "Avigayil Fass",
    ""
   ]
  ],
