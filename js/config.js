@@ -74,6 +74,8 @@ window.FT_CONFIG = {
   // name replaces the entry here automatically.
   extras: [
     { name: 'Simcha Feder z"l', badge: 'Aba', spouse: 'Shulamit Feder', gen: 1 },
-    { name: 'Chana Malca Fass', badge: 'Malca', parent1: 'Shulamit Feder', parent2: 'Simcha Feder z"l', spouse: 'Menachem Tzvi Fass', gen: 2 }
+    { name: 'Chana Malca Fass', badge: 'Malca', parent1: 'Shulamit Feder', parent2: 'Simcha Feder z"l', spouse: 'Menachem Tzvi Fass', gen: 2 },
+    // Dovid & Malka's new baby, born 2 Dec 2026 - no name yet. Change name + badge once he is named (or add him to the sheet).
+    { name: "Baby Boy Chaimovitz", badge: "IT'S A BOY", parent1: 'Malka Chaimovitz', parent2: 'Dovid Aharon Chaimovitz', gen: 4, sex: 'm' }
   ]
 };
