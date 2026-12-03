@@ -440,6 +440,14 @@
       }
     });
 
+    // an added person (extras) sits right after their brothers and sisters, not at the end of every list
+    people.forEach(p => {
+      if (p.source !== 'extra' || !p.parents.length || p.children.length) return;   // only a new baby: never Malca etc.
+      const sib = [...new Set(p.parents.flatMap(id => (people.get(id) || { children: [] }).children))]
+        .filter(id => id !== p.id).map(id => people.get(id)).filter(s => s && s.source !== 'extra');
+      if (sib.length) p.order = Math.max(...sib.map(s => s.order)) + 0.5;
+    });
+
     assignSexes(people, input.sexes || {}, warn);
     return { people, rootId, warnings };
   }
